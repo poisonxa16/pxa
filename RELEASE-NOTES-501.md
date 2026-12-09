@@ -36,6 +36,7 @@ Let our numbers speak for themselves. PXA 5.0.1, default settings unless marked:
 ## Notes
 - Mem Boost runs on Linux: GeForce and Quadro cards on standard installs, plus P100, V100 and GV100.
 - Tesla P100: the P100 number in the graph uses a 12K context and batch 512. To run the same, start the model with `pxa-launch --model <model.gguf> --gpus 0 -c 12288 --ub 512`.
+  - `--ub 512` gives faster replies, but long prompts are read more slowly with it.
 
 ## Known issues
 - Mem Boost on a bare-metal Unraid install stays at stock in 5.0.1; the fix comes in the next update. The Docker image is not affected.
