@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/poisonxa16/pxa/main/install.sh | bash
 #   ... | bash -s -- --docker          pull the container image instead
 #   ... | bash -s -- --dir /opt/pxa    install somewhere else (default ~/.local/share/pxa)
-#   ... | bash -s -- --version v5.0.0
+#   ... | bash -s -- --version v5.0.1
 # As root on a systemd host the Mem Boost service is installed too (not in a container); undo it with <dir>/current/pxa-memboostd uninstall.
 set -euo pipefail
 

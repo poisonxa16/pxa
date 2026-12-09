@@ -61,5 +61,5 @@ Post in the support desk on Discord. Say the version, the card, the model file a
 The live leaderboard: https://benchmarks.pxanetwork.com. Control's Benchmarks tab can turn one of your runs into a shareable image.
 
 **21. Can I run it on a cluster?**
-Yes: load the module from the package's modulefiles folder; it sets the paths and leaves the GPU choice to the scheduler. Module name: `pxa/5.0.0`.
+Yes: load the module from the package's modulefiles folder; it sets the paths and leaves the GPU choice to the scheduler. Module name: `pxa/5.0.1`.
 

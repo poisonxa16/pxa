@@ -1,6 +1,6 @@
 # How we measure
 
-Every speed on this page and on the website has a run number ("run 23354"). Every run is listed in `measurements/5.0.0.md`.
+Every speed on this page and on the website has a run number ("run 23354"). Every run is listed in the `measurements/` folder, one file per version.
 
 ## What a measurement file holds
 Run id, date, card (model and memory size), driver version, model name, quant, PXA version, prompt set, decoding settings (greedy), number of runs, the mean in tokens per second, whether drafting was on, and the llama.cpp mainline figure from the same machine and prompts where we hold one.

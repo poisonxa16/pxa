@@ -29,7 +29,7 @@ services:
   # otherwise.
   # ---------------------------------------------------------------------------
   pxa:
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.0}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.1}
     container_name: pxa
     restart: unless-stopped
     ports:
@@ -99,7 +99,7 @@ services:
   # ---------------------------------------------------------------------------
   launcher:
     profiles: ["tools"]
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.0}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.1}
     entrypoint: ["/opt/pxa/dist/pxa-launch"]
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env}:/models:ro

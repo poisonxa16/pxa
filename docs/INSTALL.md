@@ -6,9 +6,9 @@
 - Free disk for the model file you pick, and enough system RAM for any model parts that stay on the host.
 
 ## Linux (tarball)
-1. Download the tarball from https://github.com/poisonxa16/pxa/releases. It is named `pxa-v5.0.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz`. Needs glibc 2.35 or newer (Ubuntu 22.04 and newer). Check with `ldd --version`.
+1. Download the tarball from https://github.com/poisonxa16/pxa/releases. It is named `pxa-v5.0.1-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz`. Needs glibc 2.35 or newer (Ubuntu 22.04 and newer). Check with `ldd --version`.
 2. Check it before unpacking: `sha256sum -c <file>.sha256`. Every package is scanned before it is published.
-3. Unpack into a new folder, never over an older version: `tar xzf <file>`, then `cd pxa-v5.0.0`. `./pxa --doctor` checks your cards and driver and starts nothing.
+3. Unpack into a new folder, never over an older version: `tar xzf <file>`, then `cd pxa-v5.0.1`. `./pxa --doctor` checks your cards and driver and starts nothing.
 4. Start PXA Control: `./pxa`. It opens in your browser. Add `--lan` only if you want to open it from another computer on your network.
 5. Control opens on the Home page, which guides the first run.
 
@@ -16,7 +16,7 @@
 - Use the NVIDIA runtime and name your card by uuid: `--runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` (not `--gpus`).
 - Mount your data folder: `-v <dir>:/pxa-data`. Your supporter key goes in `/pxa-data/config`.
 - Mem Boost needs the container to run privileged (Unraid: Privileged ON). See MEMBOOST.md. Everything else runs without it.
-- Image: `ghcr.io/poisonxa16/pxa:v5.0.0`. The API answers on port 8080.
+- Image: `ghcr.io/poisonxa16/pxa:v5.0.1`. The API answers on port 8080.
 
 ## PXA Control
 - Part of the Linux tarball and the Docker image.
