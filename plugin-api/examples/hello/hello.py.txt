@@ -1,0 +1,8 @@
+# drop the .txt to get hello.py (and plugin.json.txt -> plugin.json). The smallest plugin: copy pxa_plugin_api/child.py.txt next to it as lib/child.py, connect with the
+# environment Control gives every plugin, say hello, answer health and stop, as the wire describes (see PROTOCOL.txt).
+import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import child  # noqa: E402
+
+print("plugin", os.environ.get("PXA_PLUGIN_ID"), "speaks", child.PROTOCOL)

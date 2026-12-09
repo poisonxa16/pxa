@@ -1,0 +1,57 @@
+# PXA 5.0 troubleshooting
+
+## Start here
+1. Control's Start button says why it refuses, and the plan names every decision it made. Read that line first.
+2. Run `nvidia-smi`. If it does not list your card, fix the driver before anything else. Minimum driver: 570.
+3. Still stuck: post in the support desk on Discord. Say the version, card, model file and command.
+
+## Out of memory
+- The model file plus the context cache must fit in card memory. Lower the context size, or use a smaller file or a smaller quant.
+- Models with many experts can keep part of the model in system RAM; that is slower but fits. Check you have free system RAM.
+- A smaller `-ub` lowers peak card memory on long prompts and vision models.
+- On a smaller card with a large model, let PXA place the experts itself: pass no manual tensor overrides.
+- Two cards of different sizes: the launcher splits by each card's free room. Loop models on two cards pick a working split on their own.
+- Some large models on smaller cards no longer spill into system RAM, so they run at normal speed.
+- If you still see an out-of-memory crash, report it with the command.
+
+## The model will not load
+- "Unknown quant type": the file uses a type this build does not know. The message names the tensor and the type. Q2_0, TQ1_0 and TQ2_0 load; NVFP4 is refused. Use another quant of the same model, or convert from the original weights.
+- Wrong or too-new model version: the bundled converter says plainly if a version is not supported yet.
+- Asked for MTP on a file with no draft head: the message says what to do. Use a file that has the draft head, or run without MTP.
+- Model not listed in Control: names in capitals (`.GGUF`) are found; check the model folder setting.
+- Vision model starts with no images: pass `--mmproj <projector file>` or place the projector next to the model.
+- Card older than Pascal: refused with a clear message.
+
+## Slow first run
+- A big model loading from a slow disk can take a while. Control shows data read, rate and time left; a busy first load is not stuck.
+- First Mem Boost start on a card tests it, which takes a while. That is expected, and in Docker the health check shows unhealthy until it finishes. You can cancel and the card keeps the last safe result.
+- Other heavy work on the CPU can slow some multi-card setups.
+
+## Mem Boost says it cannot run
+Control names the reason:
+- Service not installed: install the Mem Boost helper from the Mem Boost tab in Control.
+- Re-link shown on the Mem Boost card after an update: press it once. 5.0 does this itself. If it says the build is not registered, follow the line it shows.
+- Card not supported yet: it can run as Experimental (Tune tab).
+- Running in a container: needs privileged mode (Unraid: Privileged ON) and the card named by uuid.
+- A card that goes back to safe settings: normal. Tell us the card and how often.
+- Turn it off and the card is at stock.
+- Mem Boost now works on GeForce cards on normal Linux installs.
+
+## Linux specifics
+- Check the package: `sha256sum -c <file>.sha256`. Unpack into a new folder.
+- `version GLIBC_x.y not found` at start: the system is older than glibc 2.35. Ubuntu 22.04 and newer and Debian 12 are fine.
+- Updates: `pxa-update apply-file <tarball>`, or accept the update in Control. Both stage in the install folder and roll back if it fails.
+- Containers or LXC that pass the driver through without the `nvidia-smi` program: `pxa-launch` finds the GPUs without it.
+- Settings you set in your own shell or service win over the launcher's choice, and the log says which of yours was kept. If an old guide told you to set an environment variable for speed, unset it.
+- Docker: use `--runtime=nvidia` and `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. The API answers on port 8080.
+
+## Output looks different between runs
+- Several requests in flight at once can give slightly different text for the same prompt. One request at a time repeats exactly.
+- Greedy decoding can repeat itself on long chat answers with some files. A repeat penalty or DRY sampling helps.
+
+## Sharing and privacy
+Turn it off with the anonymous run-stats sharing switch in the Control footer, or "Share anonymous card stats" in the memory boost panel. If you saved "off" earlier it stays off.
+
+## Still stuck
+Post in the support desk on Discord. Include: version, card(s) and count, driver version, model file, command, and the log lines around the error. Never paste your supporter key or tokens.
+

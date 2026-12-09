@@ -1,0 +1,21 @@
+pxa-plugin/1: the wire between PXA Control's plugin host and one plugin process (PLUGINS-PROTOTYPE-PLAN S2).
+Standard library only, no import from pxa_control: a plugin copies this file into its own package (lib/) and the host
+imports the same Channel, so both sides speak the same frames.
+
+Transport: the host listens on a per-plugin unix socket (POSIX: inside a 0700 folder, the peer's uid and process group
+checked) or a named pipe (Windows), passed to the child as PXA_PLUGIN_SOCKET. The child connects with
+multiprocessing.connection.Client and the one-time 32-byte key in PXA_PLUGIN_KEY (HMAC challenge both ways), so only the
+process the host started can talk on it. One connection carries both directions.
+
+Frames: one JSON object per message (multiprocessing.connection length-prefixed bytes, <= MAX_FRAME):
+    {"t": "req", "id": <int>, "op": ..., ...}      a request (either side)
+    {"t": "res", "id": <same>, "status": <http-like int>, ...}
+host -> plugin ops: "health" -> {status 200}; "stop" -> {status 200}, then the plugin exits;
+                    "http" {method, path, query, ctype, b64} -> {status, ctype, b64} (a /api/plugins/<id>/* request that
+                    already passed Control's token and Origin checks);
+                    "hook" {trigger, ts, sig, ctype, b64} -> {status, ctype, b64} (an outside call from a program on this
+                    computer that passed Control's hook door, POST /plugins/<id>/hook/<trigger>: only the trigger id, the
+                    X-Hive-Time and X-Hive-Sign values and the body cross; the plugin checks the signature, it holds the keys).
+plugin -> host ops: "hello" {protocol, plugin} (first, within 10 s) -> {status 200, permissions, listen, hook_door};
+                    "call" {name, args} -> {status 200, result} or {status 403, code permission_denied, error} ...
+Bodies travel as base64 ("b64"). The host never sends Control's token, cookies or other headers.
