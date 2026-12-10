@@ -61,9 +61,11 @@ These cards run PXA and Control. Memory boost works on GeForce cards on Linux.
 
 **Docker:**
 ```
-docker run --runtime=nvidia --shm-size=1g -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid> -v <your folder>:/pxa-data ghcr.io/poisonxa16/pxa:v5.0.1
+docker run --runtime=nvidia --shm-size=1g -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid> -v <your folder>:/pxa-data -p 7777:7777 -p 8080:8080 ghcr.io/poisonxa16/pxa:v5.0.2
 ```
 `-v <your folder>:/pxa-data` keeps models and settings across image updates. With `--privileged` a container sees every card, so also set `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` for the card you want. See [docs/INSTALL.md](docs/INSTALL.md#docker-linux-nvidia-runtime).
+
+**PXA Control in Docker:** Control starts with the container. Open `http://<server-ip>:7777`. The access token is printed once in the container log (`docker logs <container>`). `PXA_CONTROL=0` turns Control off. The API answers on port 8080. The `gui` command starts Control only.
 
 **PXA Control:** part of the Linux build on the release page. Control ships as a compiled app.
 

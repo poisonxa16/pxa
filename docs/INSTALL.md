@@ -16,10 +16,12 @@
 - Use the NVIDIA runtime and name your card by uuid: `--runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` (not `--gpus`).
 - Mount your data folder: `-v <dir>:/pxa-data`. Your supporter key goes in `/pxa-data/config`.
 - Mem Boost needs the container to run privileged (Unraid: Privileged ON). See MEMBOOST.md. Everything else runs without it.
-- Image: `ghcr.io/poisonxa16/pxa:v5.0.1`. The API answers on port 8080.
+- Publish the ports: `-p 7777:7777 -p 8080:8080`. 7777 is PXA Control, 8080 is the API.
+- Image: `ghcr.io/poisonxa16/pxa:v5.0.2`.
 
 ## PXA Control
 - Part of the Linux tarball and the Docker image.
+- Docker: Control starts with the container. Open `http://<server-ip>:7777`. The access token is printed once in the container log (`docker logs <container>`). `PXA_CONTROL=0` turns it off. The `gui` command starts Control only.
 - Windows: download PXA Control (pxa-control-win64.exe) and the engine zip (pxa-engine-win64-cuda12.zip) from the release page. The zip unpacks to a folder named pxa-engine-win64-cuda12. Rename it to engine, next to pxa-control-win64.exe (so llama-server.exe is in engine\bin).
 
 ## Mem Boost and your system
