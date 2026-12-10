@@ -42,24 +42,29 @@ services:
       - ${MODELS_DIR:?set MODELS_DIR in .env to the directory holding your model files}:/models:ro
       # Learned expert counts. Named volume, so they survive container removal.
       - pxa-cache:/work/.cache/pxa
+      # PXA Control settings (the model you picked, its access token). Named volume, so they
+      # survive an update or a recreate.
+      - pxa-config:/work/.config
     environment:
       PXA_CACHE_DIR: /work/.cache/pxa
       # PXA_CONTROL: "1" (the default) starts PXA Control next to the server on port 7777.
       # "0": no web page, the server alone (the 7777 port line above then does nothing).
       PXA_CONTROL: ${PXA_CONTROL:-1}
-      # The engine applies LLAMA_ARG_* AFTER the command line, so anything set here
-      # WINS over the same flag in `command:` below. Port is here because the
-      # healthcheck has to agree with it; everything else is a flag.
+      # The model, as a path INSIDE the container (MODEL_FILE in .env, in your models
+      # directory). The container starts through the PXA launcher, which picks the
+      # settings for your cards and model, and uses a draft-head file (a *mtp*.gguf)
+      # sitting in the same folder when the model can use one.
+      PXA_MODEL: /models/${MODEL_FILE:?set MODEL_FILE in .env to your .gguf file name}
+      # Context window and any extra launcher options (see .env.example). Empty = the
+      # launcher decides.
+      PXA_LAUNCH_EXTRA: ${CTX:+--ctx ${CTX:-}} ${PXA_EXTRA_FLAGS:-}
+      # The port is here because the healthcheck has to agree with it.
       LLAMA_ARG_PORT: ${PXA_PORT:-8080}
       LLAMA_ARG_HOST: 0.0.0.0
       # Which cards. See the note under `runtime:` below.
       NVIDIA_VISIBLE_DEVICES: ${GPUS:-0}
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
-    command: >
-      -m /models/${MODEL_FILE:?set MODEL_FILE in .env to your .gguf file name}
-      -ngl 99
-      -c ${CTX:-8192}
-      ${PXA_EXTRA_FLAGS:-}
+    # No `command:` here on purpose: engine arguments would skip the launcher.
     # Shared memory: the multi-GPU paths move tensors through it, and the 64 MB
     # Docker default is not enough for a real model.
     shm_size: ${SHM_SIZE:-4gb}
@@ -111,3 +116,4 @@ services:
 
 volumes:
   pxa-cache:
+  pxa-config:

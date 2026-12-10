@@ -65,6 +65,8 @@ docker run --runtime=nvidia --shm-size=1g -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid> -
 ```
 `-v <your folder>:/pxa-data` keeps models and settings across image updates. With `--privileged` a container sees every card, so also set `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` for the card you want. See [docs/INSTALL.md](docs/INSTALL.md#docker-linux-nvidia-runtime).
 
+**Docker Compose:** `docker/docker-compose.yml` starts the container through the PXA launcher: set `MODELS_DIR` and `MODEL_FILE` in `.env` (the file becomes `PXA_MODEL=/models/<file>.gguf` inside the container) and keep any draft-head `*mtp*.gguf` in the same folder. Context and extra launcher options go in `CTX` and `PXA_EXTRA_FLAGS`; raw engine arguments via `command:` skip the launcher. The `pxa-config` volume keeps PXA Control's settings (model picked, access token) across recreates.
+
 **PXA Control in Docker:** Control starts with the container. Open `http://<server-ip>:7777`. The access token is printed once in the container log (`docker logs <container>`). `PXA_CONTROL=0` turns Control off. The API answers on port 8080. The `gui` command starts Control only.
 
 **PXA Control:** part of the Linux build on the release page. Control ships as a compiled app.
