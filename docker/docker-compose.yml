@@ -29,24 +29,24 @@ services:
   # otherwise.
   # ---------------------------------------------------------------------------
   pxa:
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.1}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.2}
     container_name: pxa
     restart: unless-stopped
     ports:
       - "${PXA_PORT:-8080}:${PXA_PORT:-8080}"
-      # PXA Control, the browser page that shows this server live (speed, cards, chat, Stop). Off
-      # unless PXA_CONTROL=1 below; the port only matters then. Open the ?token= address the
-      # container log prints once (docker logs pxa).
-      # - "${PXA_CONTROL_PORT:-7777}:7777"
+      # PXA Control, the browser page that shows this server live (speed, cards, chat, Stop). On
+      # by default (PXA_CONTROL=0 below turns it off). Open the ?token= address the container log
+      # prints once (docker logs pxa | grep token).
+      - "${PXA_CONTROL_PORT:-7777}:7777"
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env to the directory holding your model files}:/models:ro
       # Learned expert counts. Named volume, so they survive container removal.
       - pxa-cache:/work/.cache/pxa
     environment:
       PXA_CACHE_DIR: /work/.cache/pxa
-      # PXA_CONTROL: "1" starts PXA Control next to the server (uncomment the port line above too).
-      # Unset or "0": no web page, exactly as before.
-      PXA_CONTROL: ${PXA_CONTROL:-0}
+      # PXA_CONTROL: "1" (the default) starts PXA Control next to the server on port 7777.
+      # "0": no web page, the server alone (the 7777 port line above then does nothing).
+      PXA_CONTROL: ${PXA_CONTROL:-1}
       # The engine applies LLAMA_ARG_* AFTER the command line, so anything set here
       # WINS over the same flag in `command:` below. Port is here because the
       # healthcheck has to agree with it; everything else is a flag.
@@ -99,7 +99,7 @@ services:
   # ---------------------------------------------------------------------------
   launcher:
     profiles: ["tools"]
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.1}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.2}
     entrypoint: ["/opt/pxa/dist/pxa-launch"]
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env}:/models:ro
