@@ -5,7 +5,9 @@ Local AI on the NVIDIA cards the industry moved past. PXA is an inference engine
 <p align="center"><img src="docs/img/pxa-501-speed.gif" alt="PXA 5.0.1 generation speed per card, default settings unless marked" width="900"></p>
 <p align="center"><b>Let our numbers speak for themselves.</b><br>PXA 5.0.1, default settings unless marked · steady-state generation speed, Qwen4 35B-A3B PXA quant · <a href="measurements/5.0.1.md">numbers and method</a></p>
 
-PXA 5.0 · Linux x86_64, Windows and Docker · On Windows? Download PXA Control and the engine zip from the release page · [Download](https://github.com/poisonxa16/pxa/releases) · [Install](docs/INSTALL.md) · [How we measure](docs/HOW-WE-MEASURE.md)
+PXA 5.1 · Linux x86_64, Windows and Docker · On Windows? Download PXA Control and the engine zip from the release page · [Download](https://github.com/poisonxa16/pxa/releases) · [Install](docs/INSTALL.md) · [How we measure](docs/HOW-WE-MEASURE.md)
+
+**Guides:** [Getting started](https://pxa.pxanetwork.com/getting-started/) · [Setup guide](https://pxa.pxanetwork.com/setup/) · [Troubleshooting](https://pxa.pxanetwork.com/troubleshooting/) · [How to use every feature](docs/FEATURES.md) ([on the site](https://pxa.pxanetwork.com/features/))
 
 Find your card: [Tesla P100](#tesla-p100) · [Tesla V100](#tesla-v100) · [GTX 10-series and RTX 30-series](#gtx-10-series-and-rtx-30-series) · [Add-ons](#add-ons) · [How we differ](#how-we-differ)
 
@@ -38,6 +40,9 @@ These cards run PXA and Control. Memory boost works on GeForce cards on Linux.
 - **Server web UI.** Chat with a running engine from a browser.
 - **PXQN encoder.** Make your own quants in Control (supporter reward); classic PXQ quants stay free.
 - **Repair.** Finds and helps fix an unstable card. Free.
+- **Slipstream drafting.** The model's own MTP head and n-gram guessing run together, on by default. Turn it off in Launch, Advanced settings, or with `--spec-type none`. [How to](docs/FEATURES.md#slipstream-drafting-mtp).
+- **Horizon, long memory.** Keeps the useful parts of a very long chat when the context would not fit on the card. In testing and off until you turn it on in PXA Control, Horizon. [How to](docs/FEATURES.md#horizon-long-memory).
+- **Automatic settings updates.** Newer speed settings arrive as a signed table over the network, with no new version needed. `PXA_TUNE_CALLHOME=0` stops the check. [How to](docs/FEATURES.md#automatic-settings-updates).
 
 ## Add-ons
 
@@ -57,11 +62,11 @@ These cards run PXA and Control. Memory boost works on GeForce cards on Linux.
 
 ## Install
 
-**Linux x86_64 tarball:** from [Releases](https://github.com/poisonxa16/pxa/releases), pick `pxa-v5.0.1-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz` (needs glibc 2.35 or newer, Ubuntu 22.04 and newer). Check it against its `.sha256`, unpack (one folder, `pxa-v5.0.1/`), run. See [docs/INSTALL.md](docs/INSTALL.md#linux-tarball).
+**Linux x86_64 tarball:** from [Releases](https://github.com/poisonxa16/pxa/releases), pick `pxa-v5.1.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz` (needs glibc 2.35 or newer, Ubuntu 22.04 and newer). Check it against its `.sha256`, unpack (one folder, `pxa-v5.1.0/`), run. See [docs/INSTALL.md](docs/INSTALL.md#linux-tarball).
 
 **Docker:**
 ```
-docker run --runtime=nvidia --shm-size=1g -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid> -v <your folder>:/pxa-data -p 7777:7777 -p 8080:8080 ghcr.io/poisonxa16/pxa:v5.0.2
+docker run --runtime=nvidia --shm-size=1g -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid> -v <your folder>:/pxa-data -p 7777:7777 -p 8080:8080 ghcr.io/poisonxa16/pxa:v5.1.0
 ```
 `-v <your folder>:/pxa-data` keeps models and settings across image updates. With `--privileged` a container sees every card, so also set `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` for the card you want. See [docs/INSTALL.md](docs/INSTALL.md#docker-linux-nvidia-runtime).
 
@@ -80,6 +85,7 @@ Releases contain: the Linux tarball, the Docker image reference and digest, the 
 | Path | What |
 |---|---|
 | `docs/` | install, Mem Boost, FAQ, troubleshooting, how we measure, release notes |
+| [`docs/FEATURES.md`](docs/FEATURES.md) | How to use every feature: what it does, the clicks in PXA Control, the command line, and how to turn it off. Also at https://pxa.pxanetwork.com/features/. |
 | `plugin-api/` | plugin spec and manifest schema |
 | `measurements/` | `5.0.0.md`, `5.0.1.md`: every published run, by run number |
 | `LICENSE` | MIT, for the docs and plugin API |
