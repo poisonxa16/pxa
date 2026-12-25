@@ -1,4 +1,4 @@
-# PXA 5.0 troubleshooting
+# PXA 6.0.0 troubleshooting
 
 ## Start here
 1. Control's Start button says why it refuses, and the plan names every decision it made. Read that line first.
@@ -24,23 +24,23 @@
 
 ## Slow first run
 - A big model loading from a slow disk can take a while. Control shows data read, rate and time left; a busy first load is not stuck.
-- First Mem Boost start on a card tests it, which takes a while. That is expected, and in Docker the health check shows unhealthy until it finishes. You can cancel and the card keeps the last safe result.
+- On P100 and V100 the first Mem Boost start on a card checks it, which takes a while. That is expected, and in Docker the health check shows unhealthy until it finishes. You can cancel and the card keeps the last safe result.
 - Other heavy work on the CPU can slow some multi-card setups.
 
 ## Mem Boost says it cannot run
 Control names the reason:
 - Service not installed: install the Mem Boost helper from the Mem Boost tab in Control.
-- Re-link shown on the Mem Boost card after an update: press it once. 5.0 does this itself. If it says the build is not registered, follow the line it shows.
+- Re-link shown on the Mem Boost card after an update: press it once. If it says the build is not registered, follow the line it shows.
 - Card not supported yet: it can run as Experimental (Tune tab).
 - Running in a container: needs privileged mode (Unraid: Privileged ON) and the card named by uuid.
 - A card that goes back to safe settings: normal. Tell us the card and how often.
 - Turn it off and the card is at stock.
-- Mem Boost now works on GeForce cards on normal Linux installs.
+- On GeForce cards a level the card already has keeps working. Looking for a new level is switched off in 6.0 and comes back with an update.
 
 ## Linux specifics
 - Check the package: `sha256sum -c <file>.sha256`. Unpack into a new folder.
 - `version GLIBC_x.y not found` at start: the system is older than glibc 2.35. Ubuntu 22.04 and newer and Debian 12 are fine.
-- Updates: `pxa-update apply-file <tarball>`, or accept the update in Control. Both stage in the install folder and roll back if it fails.
+- Updates: `~/.local/share/pxa/current/bin/pxa-update apply`, or accept the update in Control. Both stage in the install folder and roll back if it fails. Going back to 5.1.0 on Linux (if you updated from 5.1.0): **Go back to 5.1.0** in the Update window, or `~/.local/share/pxa/current/bin/pxa-update rollback`.
 - Containers or LXC that pass the driver through without the `nvidia-smi` program: `pxa-launch` finds the GPUs without it.
 - Settings you set in your own shell or service win over the launcher's choice, and the log says which of yours was kept. If an old guide told you to set an environment variable for speed, unset it.
 - Docker: use `--runtime=nvidia` and `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. The API answers on port 8080.

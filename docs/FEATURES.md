@@ -1,6 +1,6 @@
 # How to use every feature
 
-This page covers each PXA 5.1 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
+This page covers each PXA 6.0.0 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
 
 Other guides: Getting Started (first model to first chat), Setup Guide (install, drivers, cards, models, updates), Troubleshooting (symptom to fix).
 
@@ -24,15 +24,15 @@ Other guides: Getting Started (first model to first chat), Setup Guide (install,
 
 ## Quick start and install
 
-**What it does.** Gets PXA running on Linux, Windows, Docker, or as a Control-only client on macOS.
+**What it does.** Gets PXA running on Linux, Windows or Docker. Windows was tried on Windows 11.
 
 **In Control.** Run `./pxa`. PXA Control opens in your browser at http://127.0.0.1:7777 (the next free port if that one is taken). Pick your cards and a model on Home, then press **Start**. Nothing starts until you press Start.
 
 **Command line.**
 
 ```
-tar xzf pxa-v5.1.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
-cd pxa-v5.1.0
+tar xzf pxa-v6.0.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
+cd pxa-v6.0.0
 ./pxa --doctor
 ./pxa
 ```
@@ -41,7 +41,7 @@ cd pxa-v5.1.0
 - `./pxa --gpus 0 --model your-model.gguf --yes` starts a server and opens Control next to it.
 - `./run-server.sh -m /path/to/model.gguf` starts a plain server on http://127.0.0.1:8080. Add `--host 0.0.0.0` to reach it from another machine.
 - One-line installer: `curl -fsSL https://raw.githubusercontent.com/poisonxa16/pxa/main/install.sh | bash`. Add `-s -- --docker` after `bash` for the container image.
-- Windows: run `install-pxa.ps1`. The Windows steps are in the install guide.
+- Windows: download `install-pxa.ps1` from the release page and, in the download folder, run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`. The Windows steps are in the install guide.
 
 **Turn it off.** Stop the server with **Stop** on the Servers page, or end the `./pxa` process. Control listens on this computer only unless you pass `--lan`.
 
@@ -72,9 +72,11 @@ cd pxa-v5.1.0
 
 ## Horizon (long memory)
 
-**What it does.** Horizon keeps the useful parts of a very long chat when the context would not otherwise fit on the card. It is in testing and is off until you turn it on. When the whole context fits, the normal cache runs.
+**What it does.** Horizon keeps the useful parts of a very long chat when the context would not otherwise fit on the card. When the whole context fits, the normal cache runs. Horizon, the long memory, is on by itself with Qwen4 35B on one 16 GB P100 or V100, in a start without the picture part. A short chat runs as before, a long one simply goes on. In other starts you switch it on in Control, where the model supports it (Qwen4 35B: on a 16 GB card).
 
-**In Control.** Open **Horizon** in the sidebar. The page says: "Long memory is still in testing and stays off until you turn it on."
+**Pictures and very long chats.** With the picture part loaded, a chat with Qwen4 35B holds up to 65,536 tokens on a 16 GB card. For longer chats start without the picture part. If you switch the long memory on by hand and load the picture part too, keep pictures out of the very long chat: after a picture, older text can no longer be looked up there.
+
+**In Control.** Open **Horizon** in the sidebar. There you switch it on or off.
 
 1. Turn **Long memory** on. The choice is Auto, On or Off.
 2. To treat one model differently, use **Long memory for one model** and pick a choice for that model. Models left on "Same as above" follow the main setting.
@@ -95,11 +97,15 @@ cd pxa-v5.1.0
 
 An out-of-range value is ignored and the default stays. Horizon is not used with a tensor split.
 
-**Turn it off.** In Control, set Long memory to Off (or Reset to defaults while it is off). From the command line, `PXA_KVP_ENABLE=0`, or leave `PXA_SW_KV_POLICY` unset: unset means the normal cache.
+**Up to 10 million tokens (Linux and Docker).** Set Long memory to 2, 4 or 10 million when you start the model in Control, or start with `--long-memory 10M`. Our test: Qwen4 35B on one V100 16 GB. On a P100 we have not tried that size with 6.0. Have about 35 GB of free PC memory. It runs without drafting and without pictures. The model was trained for 1 million tokens; past that it is good at finding facts and weaker at an overview of everything.
+
+**Two long chats at the same time (Linux and Docker).** Set Parallel slots to 2 in Control, or start with `--np 2`. For Qwen4 35B on one 16 GB P100 or V100, up to 1 million tokens for each chat. It takes about 38 GB of free PC memory and the whole card, and runs without drafting and without pictures.
+
+**Turn it off.** In Control, set Long memory to Off (or Reset to defaults while it is off). From the command line, `PXA_KVP_ENABLE=0`.
 
 ## Slipstream drafting (MTP)
 
-**What it does.** Slipstream merges the drafters that are running (the model's own MTP head, if the file has one, and n-gram guessing from text already in the chat) so each step can accept more than one token. It is on by default in 5.1.0. A model file without an MTP head uses n-gram drafting only. The model checks every drafted token.
+**What it does.** Slipstream makes writing faster: PXA guesses ahead, with the model's own draft head if the file has one and by guessing from the chat, so each step can accept more than one token. It is on by default. A model file without a draft head uses guessing from the chat only. The model checks every guessed token.
 
 **In Control.** Open **Launch**, then **Advanced settings (optional)**.
 
@@ -129,7 +135,7 @@ The Benchmarks page and its history have an **MTP** column, so you can see which
 
 **What it does.** PXA picks speed settings per model and card. Newer settings arrive as a signed table over the network, so a speed fix does not need a new version. The table is checked against a signature before use. If the check fails the old settings stay.
 
-**In Control.** There is no switch for this yet. What you see: the Launch page and **Show plan** list the settings that were picked and why. The Update window (Help menu, **Update**) is where library speed packs and the Mem Boost package update, and only when you start the update.
+**In Control.** There is no switch for this yet. What you see: the Launch page and **Show plan** list the settings that were picked and why. New speed settings for your card arrive by themselves. The Update window (Help menu, **Update**) is where speed packs are offered and where the Mem Boost package updates, and only when you start the update.
 
 **Command line.**
 
@@ -146,7 +152,7 @@ Set these in the shell or service that starts PXA, for example `PXA_TUNE_CALLHOM
 
 ## Mem Boost (Lite, Auto, and the earlier-errors warning)
 
-**What it does.** Mem Boost gets more out of a card that has proven it is safe, and it keeps each card's proven limit. Lite is the simple boost. Auto Boost finds each card's limit step by step and every step is checked. Your cards stay at stock until you select Mem Boost.
+**What it does.** Mem Boost gets more out of a card that has proven it is safe, and it keeps each card's proven limit. Lite is the simple boost. Auto Boost keeps the card at the levels it has proven, and every step is checked. Your cards stay at stock until you select Mem Boost. On GeForce cards a level the card already has keeps working. Looking for a new level is switched off in 6.0 and comes back with an update.
 
 **What you need.** On Linux with systemd the installer sets up the Mem Boost service once. In Docker the container runs with `--privileged`, the cards named by UUID (`GPU-...` from `nvidia-smi -L`), and the `pxa-data` volume. Without the volume Mem Boost keeps nothing and every card stays at stock.
 
@@ -157,7 +163,7 @@ Set these in the shell or service that starts PXA, for example `PXA_TUNE_CALLHOM
 3. If the card shows earlier errors, Control shows a warning first, for example: "Earlier errors were found on this card at step N. Mem Boost is off for this card." Read it. Mem Boost stays off for that card until you press **I understand, turn it on**. That is the Accept step. Auto does not apply, and a permanent setting is not saved, until you press it.
 4. If a new error shows up while a card is boosted, the card goes back to stock at once and the warning returns. A new error needs a new Accept. An earlier Accept does not cover it.
 5. If the page says a memory page is waiting to be retired, restart the computer first. That card stays at stock until you do.
-6. **Calibrate again** on a card retests it from the start.
+6. On P100 and V100, **Calibrate again** on a card checks it again from the start.
 7. When any card is waiting for an Accept, Control shows a bar on whatever page is open, once each time Control starts.
 
 **Command line.**
@@ -167,9 +173,8 @@ Set these in the shell or service that starts PXA, for example `PXA_TUNE_CALLHOM
 | `--mem-boost` | Lite for this run. |
 | `--mem-boost-auto` | Auto Boost for this run. |
 | `--mem-boost-max` | The highest level the card has proven. |
-| `--mem-boost-recalibrate` | Retest the card from the start. |
+| `--mem-boost-recalibrate` | Check the card again from the start (P100 and V100). |
 | `--no-mem-boost` | Mem Boost off. It wins over every other Mem Boost flag. |
-| `PXA_SW_MEM_BOOST` | The same choice by name: 1, max or auto. |
 
 The Accept step is a button in Control. There is no command-line Accept.
 
@@ -177,7 +182,7 @@ The Accept step is a button in Control. There is no command-line Accept.
 
 ## Enhance and Overdrive
 
-**What it does.** Enhance is the engine's default level. With a plain command such as `llama-server -m model.gguf`, it reads your cards and the file header and fills every setting you left out (offload, split, context, batch sizes, flash attention, drafting). At boot it prints each decision as a `PXA_REGISTRY:` line with the reason. Overdrive is a set of switches for one measured setup (the Flash-Next file on one P100) that you turn on with a preset file. It is not general.
+**What it does.** Enhance is the engine's default level. With a plain command such as `llama-server -m model.gguf`, it reads your cards and the file header and fills every setting you left out (offload, split, context, batch sizes, flash attention, drafting). At boot it prints each decision with the reason. Overdrive is a set of switches for one measured setup that you turn on with a preset file in the package. It is not general.
 
 **In Control.** **Launch**, **Show plan** prints the exact command and the reason for each setting. **PXA levers** in Advanced settings lists the switches you may name.
 
@@ -189,10 +194,10 @@ PXA_EXPLAIN=1 llama-server -m model.gguf
 ```
 
 - `PXA_EXPLAIN=1` prints the plan and loads nothing.
-- A flag you type always wins. If it was measured slower than the pick, the engine uses your value and prints one `PXA_REGISTRY: COST` line saying what it costs.
-- Overdrive: the preset is `presets/pxa-overdrive-flashnext-pxqn2-1xp100.env` in the package. Load it as a whole; do not retype the switches by hand.
+- A flag you type always wins. If it was measured slower than the pick, the engine uses your value and prints one line saying what it costs.
+- Overdrive: the preset is a file in the `presets/` folder of the package. Load it as a whole; do not retype the switches by hand.
 
-**Turn it off.** `PXA_ENHANCE=0` goes back to the older default level. `PXA_REFERENCE=1` stands every PXA default down (the exact reference). `PXA_AUTOCONFIG=0` turns the whole registry off in every tool.
+**Turn it off.** `PXA_ENHANCE=0` goes back to the older default level.
 
 ## GPU profiles
 
@@ -267,7 +272,7 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
 
 **In Control.**
 
-1. Open **Store**. The top panel is **PXA Coins**. Press **Create my wallet** (free). Put the wallet ID in a Ko-fi message so a donation becomes coins.
+1. Open **Store**. The top panel is **PXA Coins**. Press **Get a wallet** (free; our site, Discord or e-mail give you a code), then **Connect this computer**. Put the wallet ID in the Ko-fi message, and the donation becomes coins. If you got a code for a donation, enter it with **Ko-fi code**.
 2. **Redeem** lists supporter rewards. Press the button on a locked one, confirm, and it is unlocked.
 3. Open **Plugins**. A free plugin says **Get it free**. A locked one you can unlock says **Unlock for** and the coin amount.
 4. **Download & install** fetches the package. It stays off until you press **Turn on**. **Turn off** stops it.
@@ -294,7 +299,7 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
 
 ## Hot model swap
 
-**What it does.** One server holds several models. The first is on the cards. The others wait in pinned system RAM, and the `model` field of a request switches between them.
+**What it does.** One server holds several models. The first is on the cards. The others are kept ready, and the `model` field of a request switches between them.
 
 **In Control.** **Launch**, **Advanced settings**, **Also keep loaded**. It shows only when every selected card reports CUDA virtual memory (V100 and newer). The Servers page shows which model is on the cards and which are parked.
 
@@ -310,18 +315,17 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 
 ## Multi-card split
 
-**What it does.** Spreads one model over several cards. Tensor split gives the most speed for supported files on matching cards. Layer split is the safe default for mixed or unmeasured sets.
+**What it does.** Spreads one model over several cards. Layer split is the default for most sets. Two Tesla P100 get the fast engine for two cards.
 
 **In Control.** **Launch**, tick the cards, pick the model. **Advanced settings** has **Split mode**: **auto**, **layer** or **tensor**. Auto uses the measured pick.
 
 | Cards | What the engine does |
 |---|---|
 | 1 card | Everything runs. Large mixture-of-experts models use the expert cache and system RAM. |
-| 2 identical P100 or V100 | Tensor split by default for Qwen3.8 files in PXQ4, PXQN4, PXQN4S8 and PXQN5. Other files use layer split. |
-| 4 identical P100 | Tensor split by default, with the same file rules. |
-| P100 and V100 together | Layer split. |
-| 3 cards, 5 or more, or 4 V100 | Layer split. Not measured. |
-| A PCIe link narrower than x4 | Layer split. |
+| 2 Tesla P100 (Linux and Docker) | Qwen4 35B runs on both cards together by itself. For Mistral 5 Nano 95B set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
+| 3 Tesla P100 | Mistral 5 Nano 95B, tried, layer split. |
+| 2 V100 | Layer split for files bigger than one card. |
+| Other sets (a P100 with a V100, four or more cards, a PCIe link narrower than x4) | Layer split. Not measured. |
 
 **Command line.**
 
@@ -331,6 +335,6 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 ./run-server.sh -m model.gguf -sm tensor
 ```
 
-Name the cards by number, or by UUID (`GPU-...`) in a container. A flag you type wins, and a `PXA_REGISTRY: COST` line tells you if your pick was measured slower.
+Name the cards by number, or by UUID (`GPU-...`) in a container. A flag you type wins, and the log tells you if your pick was measured slower.
 
 **Turn it off.** Use one card with `--gpus 0`, or force `-sm layer`.

@@ -1,6 +1,6 @@
 # PXA — the whole stack in one file.
 #
-#   cp .env.example .env     # edit MODEL and GPUS
+#   cp .env.example .env     # edit MODELS_DIR, MODEL_FILE and GPUS
 #   docker compose up -d     # the engine, on an OpenAI-compatible port
 #
 # That is the whole thing for a GGUF file.
@@ -29,7 +29,7 @@ services:
   # otherwise.
   # ---------------------------------------------------------------------------
   pxa:
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.2}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.0.0}
     container_name: pxa
     restart: unless-stopped
     ports:
@@ -37,7 +37,9 @@ services:
       # PXA Control, the browser page that shows this server live (speed, cards, chat, Stop). On
       # by default (PXA_CONTROL=0 below turns it off). Open the ?token= address the container log
       # prints once (docker logs pxa | grep token).
-      - "${PXA_CONTROL_PORT:-7777}:7777"
+      # Published on this PC only. To open Control from another PC, write "${PXA_CONTROL_PORT:-7777}:7777"
+      # without the 127.0.0.1 and set PXA_CONTROL_PASSWORD to 8 or more characters in .env.
+      - "127.0.0.1:${PXA_CONTROL_PORT:-7777}:7777"
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env to the directory holding your model files}:/models:ro
       # Learned expert counts. Named volume, so they survive container removal.
@@ -50,6 +52,9 @@ services:
       # PXA_CONTROL: "1" (the default) starts PXA Control next to the server on port 7777.
       # "0": no web page, the server alone (the 7777 port line above then does nothing).
       PXA_CONTROL: ${PXA_CONTROL:-1}
+      # Password for PXA Control, 8 or more characters. Empty = none set here (Control then
+      # asks you to set one on the first visit). Needed to open Control from another PC.
+      PXA_CONTROL_PASSWORD: ${PXA_CONTROL_PASSWORD:-}
       # The model, as a path INSIDE the container (MODEL_FILE in .env, in your models
       # directory). The container starts through the PXA launcher, which picks the
       # settings for your cards and model, and uses a draft-head file (a *mtp*.gguf)
@@ -104,7 +109,7 @@ services:
   # ---------------------------------------------------------------------------
   launcher:
     profiles: ["tools"]
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v5.0.2}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.0.0}
     entrypoint: ["/opt/pxa/dist/pxa-launch"]
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env}:/models:ro

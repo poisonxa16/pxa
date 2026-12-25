@@ -1,9 +1,9 @@
 # Mem Boost
 
-Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It tests each card on its own, watches for errors the whole time, goes back to safe settings on one, and returns the card to stock on exit. Memory boost is a Valued supporter reward, and it is off until you turn it on.
+Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It watches for errors the whole time, goes back to safe settings on one, and returns the card to stock on exit. Memory boost is a supporter reward, and it is off until you turn it on. On GeForce cards a level the card already has keeps working. Looking for a new level is switched off in 6.0 and comes back with an update.
 
 ## Where it runs
-- Linux: standard installs (systemd), GeForce and Quadro cards included.
+- Linux: standard installs (systemd). On GeForce cards a level the card already has keeps working; looking for a new level is switched off in 6.0 and comes back with an update.
 - Windows follows in a later update.
 - In a container it needs extra permissions (below).
 - Cards that are not proven yet show as Experimental in the Tune tab, and you start them yourself with one click.
@@ -14,7 +14,7 @@ Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It tests each card 
 - You do not pick a number. It works out what your own card can do.
 
 ## How it stays safe, in plain words
-- It tests each card on its own, under real load.
+- On P100 and V100 it checks each card on its own, under real load.
 - It watches the card for errors the whole time, long after it has settled.
 - On an error it goes back to safe settings.
 - If the program exits for any reason, the card returns to stock.
@@ -25,18 +25,17 @@ Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It tests each card 
 
 ## Turn it on and off
 - Control: the Mem Boost tab.
-- The first start on a card tests it, which can take a while. Control shows progress, and you can cancel at any time; the card keeps the last safe result.
-- What it finds is kept across restarts, reboots and updates. "Calibrate again" in the Mem Boost tab tests again.
+- On P100 and V100 the first start on a card checks it, which can take a while. Control shows progress, and you can cancel at any time; the card keeps the last safe result.
+- What it finds is kept across restarts, reboots and updates. On P100 and V100, "Calibrate again" in the Mem Boost tab checks again.
 
 ## After an update
-- 5.0 re-links Mem Boost by itself after an update, and explains clearly when a build is not registered.
-- Coming from an early 5.0 test build: accept the update in Control and restart it. If the Mem Boost card then shows Re-link, press it once.
+- Mem Boost re-links itself after an update and explains clearly when a build is not registered.
 
 ## Docker
 Mem Boost needs the container to run privileged (Unraid: Privileged ON). Name the card by uuid: `--runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. Supporter key in `/pxa-data/config`.
 
 ## Supporter reward wording
-Memory boost is a Valued supporter reward. The store is donation-based: nobody has to donate to use PXA, and without Mem Boost your card runs as normal. A donation becomes Store coins, and coins are used for supporter rewards.
+Memory boost is a supporter reward. The store is donation-based: nobody has to donate to use PXA, and without Mem Boost your card runs as normal. A donation becomes Store coins, and coins are used for supporter rewards.
 
 ## Sharing
 Mem Boost shares anonymous results by default, with one notice the first time: a random install id, card type and count, rounded memory size, model name, the settings used and the speeds measured. No serial numbers, no personal data, never prompts or answers. Turn it off with "Share anonymous card stats" in the memory boost panel, or the anonymous run-stats sharing switch in the Control footer. With it off, nothing is sent.

@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/poisonxa16/pxa/main/install.sh | bash
 #   ... | bash -s -- --docker          pull the container image instead
 #   ... | bash -s -- --dir /opt/pxa    install somewhere else (default ~/.local/share/pxa)
-#   ... | bash -s -- --version v5.0.1
+#   ... | bash -s -- --version v6.0.0
 # As root on a systemd host the Mem Boost service is installed too (not in a container); undo it with <dir>/current/pxa-memboostd uninstall.
 set -euo pipefail
 
@@ -136,8 +136,9 @@ if [ "$MODE" = docker ]; then
   command -v docker >/dev/null || die "docker not found."
   docker pull "ghcr.io/$REPO:$tag"
   echo "Pulled ghcr.io/$REPO:$tag"
-  echo "Run: docker run --rm --gpus all -p 8080:8080 -v /path/to/models:/models ghcr.io/$REPO:$tag ..."
-  echo "See https://github.com/$REPO#readme for the full command."
+  echo "Start it (PXA Control, then open http://localhost:7777):"
+  echo "  docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '\"device=0\"' --shm-size=1g -p 127.0.0.1:7777:7777 -p 8080:8080 -v /path/to/models:/models -v pxa-data:/pxa-data -v pxa-encode:/work/.local/share/pxa ghcr.io/$REPO:$tag gui"
+  echo "Updating a container you already have? First read: https://github.com/$REPO/blob/main/docs/INSTALL.md"
   exit 0
 fi
 
