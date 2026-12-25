@@ -322,7 +322,7 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 | Cards | What the engine does |
 |---|---|
 | 1 card | Everything runs. Large mixture-of-experts models use the expert cache and system RAM. |
-| 2 Tesla P100 (Linux and Docker) | Qwen4 35B runs on both cards together by itself. For Mistral 5 Nano 95B set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
+| 2 Tesla P100 (Linux and Docker) | Qwen4 35B and Mistral 5 Nano 95B run on both cards together by themselves. Mistral needs a PC with 48 GB of memory or more for that, and it gets the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
 | 3 Tesla P100 | Mistral 5 Nano 95B, tried, layer split. |
 | 2 V100 | Layer split for files bigger than one card. |
 | Other sets (a P100 with a V100, four or more cards, a PCIe link narrower than x4) | Layer split. Not measured. |

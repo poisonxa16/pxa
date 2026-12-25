@@ -46,7 +46,7 @@ No. Output should be the same with it on or off. If it is not, tell us.
 Yes, on the models that support it. Pass the projector with `--mmproj`, or let the launcher find a matching file next to the model.
 
 **16. Can I run more than one card?**
-Yes. With two Tesla P100 on Linux or Docker, Qwen4 35B runs on both cards together by itself. For Mistral 5 Nano 95B set **Two cards, fast engine** to **On** first (**Launch**, **Advanced settings**). With other card sets the split is chosen for your cards by default. Name cards by uuid in Docker (`NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`).
+Yes. With two Tesla P100 on Linux or Docker, Qwen4 35B and Mistral 5 Nano 95B run on both cards together by themselves. Mistral needs a PC with 48 GB of memory or more for that, and it gets the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**). With other card sets the split is chosen for your cards by default. Name cards by uuid in Docker (`NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`).
 
 **17. Can I free the card when the server is idle?**
 Yes. One button in Control clears the model off the card. It works for one card; with two P100 working together the button is not offered. Your chats are kept, and the next message brings the model back.
