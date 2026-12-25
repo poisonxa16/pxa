@@ -58,7 +58,7 @@ Control checks for new builds when it opens. Downloads resume after a dropped co
 - **Windows:** close Control, download `install-pxa.ps1` fresh from the release page and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1` in the download folder.
 - **Docker:** see docs/INSTALL.md. Copy your settings first.
 
-Going back to 5.1.0 (settings, chats and models stay): on Linux, if you updated from 5.1.0, **Go back to 5.1.0** in the Update window or `~/.local/share/pxa/current/bin/pxa-update rollback`. On Windows, close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v5.1.0`. In Docker, stop the new container and start your old one. If the Mem Boost card shows Re-link after an update, press it once.
+Going back to 5.1.0 (settings, chats and models stay): on Linux, if you updated from 5.1.0, **Go back to 5.1.0** in the Update window or `~/.local/share/pxa/current/bin/pxa-update rollback`. On Windows, close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v5.1.0`. In Docker, stop the new container and start your old one. Mem Boost is off after an update? Open **Mem Boost**, press **Re-link** once and start your model again.
 
 **19. Where do I report a bug?**
 Post in the support desk on Discord. Say the version, the card, the model file and the command. For a Mem Boost problem, say which card and how many.

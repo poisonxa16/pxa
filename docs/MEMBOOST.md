@@ -4,7 +4,7 @@ Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It watches for erro
 
 ## Where it runs
 - Linux: standard installs (systemd). On GeForce cards a level the card already has keeps working; looking for a new level is switched off in 6.0 and comes back with an update.
-- Windows follows in a later update.
+- Windows: GeForce and Quadro cards. P100, V100 and GV100 need Linux for it.
 - In a container it needs extra permissions (below).
 - Cards that are not proven yet show as Experimental in the Tune tab, and you start them yourself with one click.
 
@@ -29,7 +29,10 @@ Mem Boost gives faster memory-heavy runs on P100/V100/GV100. It watches for erro
 - What it finds is kept across restarts, reboots and updates. On P100 and V100, "Calibrate again" in the Mem Boost tab checks again.
 
 ## After an update
-- Mem Boost re-links itself after an update and explains clearly when a build is not registered.
+- A new version lives in its own folder, and Mem Boost has to be linked to it once. The password window (on Windows the permission window) for that comes by itself one time.
+- If you missed it, open **Mem Boost** in Control on that PC, press **Re-link**, confirm, and start your model again. Nothing you unlocked is lost, and your card choice stays.
+- A Linux PC without a desktop, or Control opened from another computer? Run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
+- In Docker nothing has to be linked. Update the way INSTALL.md says, so that your settings come along.
 
 ## Docker
 Mem Boost needs the container to run privileged (Unraid: Privileged ON). Name the card by uuid: `--runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. Supporter key in `/pxa-data/config`.

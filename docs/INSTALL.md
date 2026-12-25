@@ -48,6 +48,8 @@ docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g 
 
 **Windows.** PXA Control 5.1.0 on Windows says "Up to date" even when it is not. Close PXA Control, download the new `install-pxa.ps1` from the 6.0.0 release page (the copy from 5.1.0 does not start) and run it in the download folder: `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
 
+**Mem Boost after the update (Linux and Windows).** 6.0.0 lives in a new folder, and Mem Boost has to be linked to it once. The password window (on Windows the permission window) for that comes by itself one time. If you missed it, open **Mem Boost** in Control, press **Re-link**, confirm, and start your model again. Nothing you unlocked is lost. A Linux PC without a desktop, or Control opened from another computer? Run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
+
 **Docker.** In Docker, ignore the slider and the `sudo` line in the Update window of 5.1.0. Pull the new image instead.
 
 **Docker run.** Coming from 5.1.0 with only `/pxa-data` mounted? Your settings and chats are still inside the old container. Copy them once, while the old container is still running:
