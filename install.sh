@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/poisonxa16/pxa/main/install.sh | bash
 #   ... | bash -s -- --docker          pull the container image instead
 #   ... | bash -s -- --dir /opt/pxa    install somewhere else (default ~/.local/share/pxa)
-#   ... | bash -s -- --version v6.0.0
+#   ... | bash -s -- --version v6.0.1
 # As root on a systemd host the Mem Boost service is installed too (not in a container); undo it with <dir>/current/pxa-memboostd uninstall.
 set -euo pipefail
 
@@ -70,11 +70,11 @@ memboost_service() {   # $1 install dir; $2 root prefix (tests only); $3 systemd
   fi
   ck=$(svc_container "$r" "${3:-}")
   if [ -n "$ck" ]; then
-    echo "Mem Boost service: not installed here (this is a container; run PXA on the machine that owns the cards, then: sudo $bin install)"
+    echo "Mem Boost service: not installed here (this is a container; run PXA on the machine that owns the cards, then: sudo '$bin' install)"
     return 0
   fi
   if [ "$(id -u)" != 0 ]; then
-    echo "Mem Boost service: not installed. Run once: sudo $bin install"
+    echo "Mem Boost service: not installed. Run once: sudo '$bin' install"
     # ONE optional question, only when this runs in a terminal (stdout and stderr are a tty and /dev/tty opens); No otherwise.
     if [ -z "$r" ] && [ -t 1 ] && [ -t 2 ] && command -v sudo >/dev/null 2>&1 && { : </dev/tty; } 2>/dev/null; then
       local ans=""
@@ -82,17 +82,17 @@ memboost_service() {   # $1 install dir; $2 root prefix (tests only); $3 systemd
       IFS= read -r ans </dev/tty || ans=""
       case "$ans" in
         y|Y|yes|YES|Yes)
-          sudo "$bin" install || echo "Mem Boost service: the install did not finish. Run once: sudo $bin install" ;;
+          sudo "$bin" install || echo "Mem Boost service: the install did not finish. Run once: sudo '$bin' install" ;;
       esac
     fi
     return 0
   fi
   u=$(svc_user "$d" "$r")
   if [ -z "$u" ]; then
-    echo "Mem Boost service: could not tell which user runs PXA. Run once: $bin install --uid <the user who runs PXA>"
+    echo "Mem Boost service: could not tell which user runs PXA. Run once: '$bin' install --uid <the user who runs PXA>"
     return 0
   fi
-  "$r$bin" install --uid "$u" || echo "Mem Boost service: the install did not finish. Run once: $bin install --uid $u"
+  "$r$bin" install --uid "$u" || echo "Mem Boost service: the install did not finish. Run once: '$bin' install --uid $u"
   return 0
 }
 # --- pxa-memboost-service end ---
@@ -100,30 +100,44 @@ memboost_service() {   # $1 install dir; $2 root prefix (tests only); $3 systemd
 # 1. platform checks
 [ "$(uname -m)" = x86_64 ] || die "PXA ships Linux x86_64 binaries only."
 command -v curl >/dev/null || die "curl is required."
+# tar and sha256sum are needed to check and unpack the engine. Stop here, before any download.
+if [ "$MODE" = tarball ]; then
+  command -v tar >/dev/null || die "tar is required."
+  command -v sha256sum >/dev/null || die "sha256sum is required."
+fi
 
-glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')
+glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null || true); glibc=${glibc##* }   # no awk: a bare openSUSE has none
 gl_major=${glibc%%.*}; gl_minor=${glibc#*.}; gl_minor=${gl_minor%%.*}
 glibc_at_least() { [ "${gl_major:-0}" -gt "$1" ] || { [ "${gl_major:-0}" -eq "$1" ] && [ "${gl_minor:-0}" -ge "$2" ]; }; }
 if [ "$MODE" = tarball ]; then
-  glibc_at_least 2 35 || die "PXA needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, RHEL 9+); this host has ${glibc:-unknown}."
+  glibc_at_least 2 35 || die "PXA needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+, RHEL 10+); this PC has ${glibc:-unknown}. On an older system, RHEL, Rocky and Alma Linux 9 too, use the Docker image: https://github.com/poisonxa16/pxa/blob/main/docs/INSTALL.md"
 fi
 
 # 2. GPU check: the release builds carry native code for compute capability 6.0, 6.1, 7.0, 7.5, 8.0, 8.6
 #    and 8.9 (P100, GTX 10xx/P40, V100; T4/RTX 20xx/GTX 16xx, A100/RTX 30xx and RTX 40xx as best effort)
-command -v nvidia-smi >/dev/null || die "nvidia-smi not found: install the NVIDIA driver first."
-caps=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | tr -d '[:blank:]' | sort -u | paste -sd' ')
-[ -n "$caps" ] || die "nvidia-smi reported no GPUs."
-newer=0
-for c in $caps; do
-  case "$c" in
-    6.0|6.1|7.0) ;;
-    7.5|8.0|8.6|8.9) echo "install.sh: note: compute capability $c runs as best effort (native code is in the build; PXA is tuned and measured on P100 and V100)." >&2 ;;
-    *) echo "install.sh: warning: PXA has native code for compute capability 6.0, 6.1, 7.0, 7.5, 8.0, 8.6 and 8.9; this host also has compute capability $c." >&2
-       echo "install.sh: installing anyway. Point PXA at the supported cards (pxa --gpus, or CUDA_VISIBLE_DEVICES=<their numbers>)." >&2
-       newer=1 ;;
-  esac
-done
-[ "$newer" = 0 ] || printf '%s\n' "$caps" | grep -qE '6\.0|6\.1|7\.0|7\.5|8\.0|8\.6|8\.9' || die "PXA has native code for compute capability 6.0, 6.1, 7.0, 7.5, 8.0, 8.6 and 8.9; this host reports only: $caps"
+if ! command -v nvidia-smi >/dev/null; then
+  if [ "$MODE" = docker ]; then
+    echo "install.sh: warning: nvidia-smi was not found on this computer. The Docker image will still be pulled. The container needs the NVIDIA driver." >&2
+  else
+    die "nvidia-smi not found: install the NVIDIA driver first."
+  fi
+else
+  # Read whatever nvidia-smi printed, even when it ends with an error (one card failed, driver mismatch).
+  caps=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | tr -d '[:blank:]' | sort -u | paste -sd' ' || true)
+  [ -n "$caps" ] || die "nvidia-smi reported no GPUs."
+  newer=0
+  for c in $caps; do
+    case "$c" in
+      6.0|6.1|7.0) ;;
+      7.5|8.6|8.9) echo "install.sh: note: compute capability $c runs as best effort (native code is in the build; PXA is tuned and measured on P100 and V100). On an RTX 20, 30 or 40 card, a usual GGUF of Qwen4 35B can use the RTX engine (see docs/RTX.md); GTX 16 cards are unchanged." >&2 ;;
+      8.0) echo "install.sh: note: compute capability $c runs as best effort (native code is in the build; PXA is tuned and measured on P100 and V100)." >&2 ;;
+      *) echo "install.sh: warning: PXA has native code for compute capability 6.0, 6.1, 7.0, 7.5, 8.0, 8.6 and 8.9; this host also has compute capability $c." >&2
+         echo "install.sh: installing anyway. Point PXA at the supported cards (pxa --gpus, or CUDA_VISIBLE_DEVICES=<their numbers>)." >&2
+         newer=1 ;;
+    esac
+  done
+  [ "$newer" = 0 ] || printf '%s\n' "$caps" | grep -qE '6\.0|6\.1|7\.0|7\.5|8\.0|8\.6|8\.9' || die "PXA has native code for compute capability 6.0, 6.1, 7.0, 7.5, 8.0, 8.6 and 8.9; this host reports only: $caps"
+fi
 
 # 3. resolve the release
 if [ "$VERSION" = latest ]; then api="https://api.github.com/repos/$REPO/releases/latest"
@@ -156,13 +170,21 @@ if glibc_at_least 2 38; then url=${u24:-$u22}; else url=${u22:-$u24}; fi
 # 5. download, verify, unpack
 mkdir -p "$DIR" && cd "$DIR"
 tgz=$(basename "$url")
-curl -fL -o "$tgz" "$url"
-curl -fL -o "$tgz.sha256" "$url.sha256"
+curl -fL --retry 3 -o "$tgz" "$url" || { rm -f "$tgz"; die "The download stopped. Nothing was switched. Run this again."; }
+curl -fL --retry 3 -o "$tgz.sha256" "$url.sha256" || { rm -f "$tgz" "$tgz.sha256"; die "The checksum download stopped. Nothing was switched."; }
 sha256sum -c "$tgz.sha256" || die "Checksum mismatch for $tgz; not installing."
 top=$(tar tzf "$tgz" | sed -n 1p | cut -d/ -f1)
-tar xzf "$tgz"
+tar xzf "$tgz" || die "The package could not be unpacked (is the disk full?). Nothing was switched."
+[ -e "$top/pxa" ] || die "The package has no pxa program. Nothing was switched."
+# A real folder named current is not a link. ln -sfn would put the new tree inside it.
+if [ -d current ] && [ ! -L current ]; then
+  aside="current.old-$(date +%Y%m%d-%H%M%S)"
+  mv current "$aside"
+  echo "Moved the old folder '$DIR/current' aside to '$DIR/$aside'."
+fi
 ln -sfn "$top" current
-echo "PXA $top installed in $DIR"
-if [ -e "$DIR/current/pxa" ]; then echo "Start PXA Control (pick cards + model, press Start): $DIR/current/pxa"; fi
+if [ ! -e "$DIR/current/pxa" ]; then die "'$DIR/current/pxa' is not there. PXA was not installed."; fi
+echo "PXA $top installed in '$DIR'"
+echo "Start PXA Control (pick cards + model, press Start): '$DIR/current/pxa'"
 memboost_service "$DIR" || true
-echo "Serve a GGUF with: $DIR/current/run-server.sh -m /path/to/model.gguf -ngl 99 -c 8192"
+echo "Serve a GGUF with: '$DIR/current/run-server.sh' -m /path/to/model.gguf -ngl 99 -c 8192"

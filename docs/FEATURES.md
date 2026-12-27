@@ -1,6 +1,6 @@
 # How to use every feature
 
-This page covers each PXA 6.0.0 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
+This page covers each PXA 6.0.1 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
 
 Other guides: Getting Started (first model to first chat), Setup Guide (install, drivers, cards, models, updates), Troubleshooting (symptom to fix).
 
@@ -21,6 +21,7 @@ Other guides: Getting Started (first model to first chat), Setup Guide (install,
 - Benchmarks
 - Hot model swap
 - Multi-card split
+- RTX engine
 
 ## Quick start and install
 
@@ -31,8 +32,8 @@ Other guides: Getting Started (first model to first chat), Setup Guide (install,
 **Command line.**
 
 ```
-tar xzf pxa-v6.0.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
-cd pxa-v6.0.0
+tar xzf pxa-v6.0.1-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
+cd pxa-v6.0.1
 ./pxa --doctor
 ./pxa
 ```
@@ -74,6 +75,8 @@ cd pxa-v6.0.0
 
 **What it does.** Horizon keeps the useful parts of a very long chat when the context would not otherwise fit on the card. When the whole context fits, the normal cache runs. Horizon, the long memory, is on by itself with Qwen4 35B on one 16 GB P100 or V100, in a start without the picture part. A short chat runs as before, a long one simply goes on. In other starts you switch it on in Control, where the model supports it (Qwen4 35B: on a 16 GB card).
 
+With Long memory set to On or Auto and Context on automatic, a chat starts at full speed with drafting. A chat that gets longer than the card holds goes on in long memory, and it no longer ends with an error where the card's memory ends.
+
 **Pictures and very long chats.** With the picture part loaded, a chat with Qwen4 35B holds up to 65,536 tokens on a 16 GB card. For longer chats start without the picture part. If you switch the long memory on by hand and load the picture part too, keep pictures out of the very long chat: after a picture, older text can no longer be looked up there.
 
 **In Control.** Open **Horizon** in the sidebar. There you switch it on or off.
@@ -109,7 +112,7 @@ An out-of-range value is ignored and the default stays. Horizon is not used with
 
 **In Control.** Open **Launch**, then **Advanced settings (optional)**.
 
-1. Tick **MTP speculation (--spec mtp, needs MTP tensors in the file)**. The note under it says whether the file has the tensors.
+1. Tick **MTP speculation (--spec mtp, needs MTP tensors in the file)**. The note under it says whether the file has the tensors. For Muse Glimmer, the Launch page names the drafting file that PXA uses.
 2. **N-gram drafting** has three choices: **auto** (the engine's default), **on**, and **off** (MTP alone).
 3. Press **Show plan** to see which drafting the launch will use, then **Start**.
 
@@ -211,9 +214,9 @@ PXA_EXPLAIN=1 llama-server -m model.gguf
 
 ## Models and files
 
-**What it does.** Control reads each model file header and tells you what fits on one card, a pair, or neither. Published PXA files (PXQ and PXQN) download from the Models page. Any other GGUF the engine can read also runs.
+**What it does.** Control reads each model file header and tells you what fits on one card, a pair, or neither. Published PXA files (PXQ and PXQN) download from the Models page. Any other GGUF the engine can read also runs. On one RTX card with 8 GB or more, a usual GGUF of Qwen4 35B can use the RTX engine; see [RTX.md](RTX.md).
 
-**In Control.** Open **Models**, point it at your folders, and pick a file. The fit line shows where it will run. Published files download from the same page.
+**In Control.** Open **Models**, point it at your folders, and pick a file. The fit line shows where it will run. Published files download from the same page. A download that breaks off goes on where it stopped.
 
 **Command line.**
 
@@ -289,7 +292,7 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
 **In Control.** Open **Benchmarks**.
 
 1. Pick the server and a range (1 h, 24 h or 7 d).
-2. To measure: set warm-up seconds and reps, then press **Run benchmark**. Prose, edit and long prompts are used.
+2. To measure: set warm-up seconds and reps, then press **Run benchmark**. Prose, edit and long prompts are used. The result also shows the speed of a long answer (512 tokens).
 3. History lists runs with the model, cards, MTP, split and KV choices.
 4. After a run, **Check the community high-score board** asks the public board about your setup. Nothing is sent until you press **Submit to the board**. **Not now** skips it.
 
@@ -338,3 +341,13 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 Name the cards by number, or by UUID (`GPU-...`) in a container. A flag you type wins, and the log tells you if your pick was measured slower.
 
 **Turn it off.** Use one card with `--gpus 0`, or force `-sm layer`.
+
+## RTX engine
+
+**What it does.** One RTX card with 8 GB or more can run a usual GGUF of Qwen4 35B on the RTX engine. PXA fetches a small add-on (about 350 MB) by itself at the first start on an RTX card, once. On one RTX 3080 Ti (12 GB), Windows 11, 64 GB of PC memory, an NVMe SSD, Unsloth's Qwen4-35B-A3B-UD-IQ2_XS writes about 200 tokens a second. It reads 1,340 tokens a second at a text of 3,000 tokens, about 2,800 at 10,000, 3,200 at 22,000 and 3,600 at 32,000. It is ready 32 to 45 seconds after the start. The download is 24.5 GB, and about 13 GB of it is the model. For this file the PC needs about 16 GB of free memory. With less, the usual engine runs and the start says why. PXQS and PXQN files (PXA Zoom Mini too), other models, pictures, two cards and long memory switched On stay on the usual engine. **The RTX engine is for the Linux and Windows programs; in Docker the usual engine runs.**
+
+**In Control.** Open **Launch**, then **Advanced settings**. The switch is **RTX engine**. It can be **Automatic** or **Off**. If the RTX engine stops, the usual engine takes over and the start says why.
+
+**What we did not try.** Any other RTX card, a Linux PC of its own with an RTX card, or a PC with little memory (16 or 24 GB). RTX 50 cards are not supported yet.
+
+**Turn it off.** **Launch**, **Advanced settings**, **RTX engine**: **Off**. The page for it is [RTX.md](RTX.md).

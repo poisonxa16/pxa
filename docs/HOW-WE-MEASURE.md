@@ -1,6 +1,6 @@
 # How we measure
 
-Every speed in the tables on the release page is a mean. The runs behind it are in the `measurements/` folder, one file per version. The 6.0.0 file compares PXA 5.1.0 with PXA 6.0.0.
+Every speed in the tables on the release page is a mean. The runs behind it are in the `measurements/` folder, one file per version. The 6.0.0 file compares PXA 5.1.0 with PXA 6.0.0. The 6.0.1 file holds the tables of PXA Zoom Mini.
 
 ## What a measurement file holds
 Date, card (model and memory size), model name, quant, PXA version, the prompts, the sampling settings, the number of starts, the mean in tokens per second and whether drafting was on. The PXQS table lists means of 48 texts and three starts.
