@@ -60,7 +60,8 @@ The page for it is [RTX.md](RTX.md).
 - If it still will not start, open **Launch**, **Advanced settings**, set **RTX engine** to **Off**, and start again.
 
 ## Windows: the start says a port is taken
-- In 6.1 a port that is already in use is named before the start. Close the program that uses it, or pick another port in Launch. `pxa restart` works.
+- In 6.1 a port that is already in use is named before the start. Close the program that uses it, or pick another port in Launch.
+- **Restart does nothing (6.0.1 and 6.1.0):** Settings > Restart and `pxa restart` say "No PXA Control program was found". Nothing is lost. Close PXA Control and start `pxa` again. The next version repairs it.
 
 ## Sharing and privacy
 Turn it off with the anonymous run-stats sharing switch in the Control footer, or "Share anonymous card stats" in the memory boost panel. If you saved "off" earlier it stays off.
