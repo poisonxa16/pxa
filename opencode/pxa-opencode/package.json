@@ -1,0 +1,17 @@
+{
+  "name": "opencode-pxa",
+  "version": "1.0.0",
+  "description": "Use your own PXA server from OpenCode: PXA models, and project memory that stays on your own PXA.",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "exports": {
+    ".": "./server.js",
+    "./tui": "./tui.js",
+    "./rpc": "./rpc.js"
+  },
+  "files": ["server.js", "rpc.js", "tui.js", "tui", "lib", "plugin.toml", "README.md"],
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  }
+}

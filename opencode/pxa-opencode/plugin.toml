@@ -1,0 +1,8 @@
+# Manifest for OpenCode Desktop. Version 1 of PXA for OpenCode has no Desktop window part:
+# everything runs in the OpenCode server and in the terminal. package.json does not export this file,
+# so Desktop does not load it. It is here so a later version can add a window without moving files.
+id = "pxa"
+name = "PXA"
+version = "1.0.0"
+contract = "1.22"
+description = "Use your own PXA server from OpenCode"
