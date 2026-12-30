@@ -1,6 +1,6 @@
 # How to use every feature
 
-This page covers each PXA 6.1 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
+This page covers each PXA 6.2 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
 
 Other guides: Getting Started (first model to first chat), Setup Guide (install, drivers, cards, models, updates), Troubleshooting (symptom to fix).
 
@@ -34,8 +34,8 @@ Other guides: Getting Started (first model to first chat), Setup Guide (install,
 **Command line.**
 
 ```
-tar xzf pxa-v6.1.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
-cd pxa-v6.1.0
+tar xzf pxa-v6.2.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
+cd pxa-v6.2.0
 ./pxa --doctor
 ./pxa
 ```
@@ -106,7 +106,7 @@ An out-of-range value is ignored and the default stays. Horizon is not used with
 
 **Up to 10 million tokens (Linux and Docker).** Set Long memory to 2, 4 or 10 million when you start the model in Control, or start with `--long-memory 10M`. Our test: Qwen4 35B on one V100 16 GB. On a P100 we have not tried that size with 6.0. Have about 35 GB of free PC memory. It runs without drafting and without pictures. The model was trained for 1 million tokens; past that it is good at finding facts and weaker at an overview of everything.
 
-**Two long chats at the same time (Linux and Docker).** Set Parallel slots to 2 in Control, or start with `--np 2`. For Qwen4 35B on one 16 GB P100 or V100, up to 1 million tokens for each chat. It takes about 38 GB of free PC memory and the whole card, and runs without drafting and without pictures.
+**Two long chats at the same time (Linux and Docker).** Set Parallel slots to 2 in Control, or start with `--np 2`. For Qwen4 35B on one 16 GB P100 or V100, up to 1 million tokens for each chat. It takes about 38 GB of free PC memory and the whole card. From 6.2 on both chats keep drafting: together 133 tokens a second on one V100 and 115 on one P100, measured with Qwen4 35B, 10.00 GB file. It runs without pictures.
 
 **Turn it off.** In Control, set Long memory to Off (or Reset to defaults while it is off). From the command line, `PXA_KVP_ENABLE=0`.
 
@@ -342,16 +342,17 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 
 ## Multi-card split
 
-**What it does.** Spreads one model over several cards. Layer split is the default for most sets. Two Tesla P100 get the fast engine for two cards.
+**What it does.** Spreads one model over several cards. Layer split is the default for most sets. Two Tesla P100 get the fast engine for two cards, and with PXA Hydra two Tesla V100 too.
 
 **In Control.** **Launch**, tick the cards, pick the model. **Advanced settings** has **Split mode**: **auto**, **layer** or **tensor**. Auto uses the measured pick.
 
 | Cards | What the engine does |
 |---|---|
-| 1 card | Everything runs. Large mixture-of-experts models use the expert cache and system RAM. |
-| 2 Tesla P100 (Linux and Docker) | Qwen4 35B and Mistral 5 Nano 95B run on both cards together by themselves. On two P100, PXA 6.1 writes about 100 tokens a second with Mistral 5 Nano 95B (code about 126) and reads about 1,160. Mistral needs a PC with 48 GB of memory or more for that, and it gets the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
+| 1 card | Everything runs. Large mixture-of-experts models use the expert cache and system RAM. PXA Hydra (95B, 25.2 GB) on one 16 GB card: the parts your text needs most move onto the card while you chat. It needs about 24 GB of free PC memory and holds chats of 65,536 tokens. |
+| 2 Tesla P100 (Linux and Docker) | Qwen4 35B, PXA Hydra and Mistral 5 Nano 95B run on both cards together by themselves. PXA Hydra (new in 6.2) writes about 104 tokens a second and reads about 910; it needs a PC with 32 GB of memory or more, is for one chat at a time, up to 65,536 tokens, and does not draft there yet. On two P100, PXA 6.1 writes about 100 tokens a second with Mistral 5 Nano 95B (code about 126) and reads about 1,160. Mistral 5 Nano files by other makers need a PC with 48 GB of memory or more for that, and get the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
 | 3 Tesla P100 | Mistral 5 Nano 95B, tried, layer split. |
-| 2 V100 | Layer split for files bigger than one card. |
+| 2 Tesla V100 (Linux and Docker) | PXA Hydra (new in 6.2) runs on both cards together by itself. It writes about 130 tokens a second and reads about 1,800, with the same limits as on two P100: both cards free and able to read each other's memory, a PC with 32 GB of memory or more, one chat at a time, up to 65,536 tokens, no drafting yet. With `--np 2` or `PXA_SW_PAIR_ENGINE=0` it takes layer split with a window of 131,072 tokens. Other files bigger than one card: layer split. |
+| 2 V100 (Windows) | Layer split for files bigger than one card, PXA Hydra too. |
 | Other sets (a P100 with a V100, four or more cards, a PCIe link narrower than x4) | Layer split. Not measured. |
 
 **Command line.**

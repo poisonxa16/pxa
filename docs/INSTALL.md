@@ -1,6 +1,6 @@
-# Installing PXA 6.1
+# Installing PXA 6.2
 
-PXA 6.1 is for everybody. It needs no coins.
+PXA 6.2 is for everybody. It needs no coins.
 
 ## What you need
 - An NVIDIA card from Pascal up to the RTX 40 series (GTX 10 and 16, RTX 20, 30 and 40, TITAN RTX, the pro cards of those generations, P100 and V100). Cards older than Pascal are not supported. RTX 50 cards are not supported yet. One RTX card with 8 GB or more can run a usual GGUF of Qwen4 35B on the RTX engine; see [RTX.md](RTX.md).
@@ -14,9 +14,9 @@ curl -fsSL https://raw.githubusercontent.com/poisonxa16/pxa/main/install.sh | ba
 It needs glibc 2.35 or newer (Ubuntu 22.04 and newer). Check with `ldd --version`. Every package is scanned before it is published.
 
 ## Linux, by hand (tarball)
-1. Download the tarball from https://github.com/poisonxa16/pxa/releases. Its name starts with `pxa-v6.1.0-linux-x86_64`.
+1. Download the tarball from https://github.com/poisonxa16/pxa/releases. Its name starts with `pxa-v6.2.0-linux-x86_64`.
 2. Check it before unpacking: `sha256sum -c <file>.sha256`.
-3. Unpack into a new folder, never over an older version: `tar xzf <file>`, then `cd pxa-v6.1.0`. `./pxa --doctor` checks your cards and driver and starts nothing.
+3. Unpack into a new folder, never over an older version: `tar xzf <file>`, then `cd pxa-v6.2.0`. `./pxa --doctor` checks your cards and driver and starts nothing.
 4. Start PXA Control: `./pxa`. It opens in your browser. Add `--lan` only if you want to open it from another computer on your network.
 5. Control opens on the Home page, which guides the first run.
 
@@ -34,7 +34,7 @@ Docker needs the NVIDIA Container Toolkit: https://docs.nvidia.com/datacenter/cl
 ```bash
 docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g -p 127.0.0.1:7777:7777 -p 8080:8080 \
     -v /path/to/models:/models -v pxa-data:/pxa-data -v pxa-encode:/work/.local/share/pxa \
-    ghcr.io/poisonxa16/pxa:v6.1.0 gui
+    ghcr.io/poisonxa16/pxa:v6.2.0 gui
 ```
 
 - Open http://localhost:7777 and set a password within 15 minutes of the start. After that the page asks for the token that `docker logs pxa-6` shows.
@@ -46,22 +46,22 @@ docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g 
 - Your settings, chats, saved states and wallet stay in `/pxa-data` from 6.0.0 on. `pxa-encode` holds the encoder and its jobs.
 - Mem Boost needs the container to run privileged (Unraid: Privileged ON). See MEMBOOST.md. Everything else runs without it.
 
-**Docker Compose.** `docker/docker-compose.yml` in this repository starts the container with the PXA launcher; copy it and `.env.example` (as `.env`) into one folder and set `MODELS_DIR` and `MODEL_FILE`. To update an existing Compose setup, see "Updating to 6.1" below.
+**Docker Compose.** `docker/docker-compose.yml` in this repository starts the container with the PXA launcher; copy it and `.env.example` (as `.env`) into one folder and set `MODELS_DIR` and `MODEL_FILE`. To update an existing Compose setup, see "Updating to 6.2" below.
 
-## Updating to 6.1
+## Updating to 6.2
 
-### From 6.0.0 or 6.0.1
+### From 6.0.0, 6.0.1 or 6.1.0
 - **Linux:** press Update in PXA Control, or run `~/.local/share/pxa/current/bin/pxa-update apply` in a terminal.
 - **Windows:** close PXA Control, download `install-pxa.ps1` from the release page and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1` in the download folder.
-- **Docker:** `docker pull ghcr.io/poisonxa16/pxa:v6.1.0`, then `docker stop pxa-6` and `docker rename pxa-6 pxa-6-old` (use the name of your container). Now start the new one with the start line from this page (`docker run ... --name pxa-6 ...`) and the same `-p` and `-v` lines as before. Your settings and chats are in `pxa-data`. Never run both at the same time. With Compose, set `PXA_VERSION=v6.1.0` in your `.env` and run `docker compose pull && docker compose up -d`.
+- **Docker:** `docker pull ghcr.io/poisonxa16/pxa:v6.2.0`, then `docker stop pxa-6` and `docker rename pxa-6 pxa-6-old` (use the name of your container). Now start the new one with the start line from this page (`docker run ... --name pxa-6 ...`) and the same `-p` and `-v` lines as before. Your settings and chats are in `pxa-data`. Never run both at the same time. With Compose, set `PXA_VERSION=v6.2.0` in your `.env` and run `docker compose pull && docker compose up -d`.
 - **Mem Boost (Linux and Windows):** it has to be linked once after an update. Home shows a line with the **Re-link** button for it. Press it, confirm, and start your model again. Nothing you unlocked is lost. On a Linux PC without a desktop, run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
 
 ### From 5.1.0 or older
 **Linux.** Update in PXA Control, or in a terminal: `~/.local/share/pxa/current/bin/pxa-update apply`. If the update in Control 5.1.0 stops after 40 minutes (slow line), use the terminal command. It has no time limit. A download that breaks off goes on where it stopped. An update needs about 5 GB of free disk.
 
-**Windows.** PXA Control 5.1.0 on Windows says "Up to date" even when it is not. Close PXA Control, download the new `install-pxa.ps1` from the 6.1 release page (the copy from 5.1.0 does not start) and run it in the download folder: `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
+**Windows.** PXA Control 5.1.0 on Windows says "Up to date" even when it is not. Close PXA Control, download the new `install-pxa.ps1` from the 6.2 release page (the copy from 5.1.0 does not start) and run it in the download folder: `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
 
-**Mem Boost after the update (Linux and Windows).** 6.1 lives in a new folder, and Mem Boost has to be linked to it once. The password window (on Windows the permission window) for that comes by itself one time. If you missed it, open **Mem Boost** in Control, press **Re-link**, confirm, and start your model again. Nothing you unlocked is lost. A Linux PC without a desktop, or Control opened from another computer? Run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
+**Mem Boost after the update (Linux and Windows).** 6.2 lives in a new folder, and Mem Boost has to be linked to it once. The password window (on Windows the permission window) for that comes by itself one time. If you missed it, open **Mem Boost** in Control, press **Re-link**, confirm, and start your model again. Nothing you unlocked is lost. A Linux PC without a desktop, or Control opened from another computer? Run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
 
 **Docker.** In Docker, ignore the slider and the `sudo` line in the Update window of 5.1.0. Pull the new image instead.
 
@@ -71,9 +71,9 @@ docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g 
 docker exec -u 0 pxa sh -c 'mkdir -p /pxa-data/config && cp -a /work/.config/pxa/. /pxa-data/config/'
 ```
 
-(`pxa` is the name of your container.) Then stop it, but keep it until 6.1 works for you: it is your way back. Start v6.1.0 with the same `-v ...:/pxa-data`, as `pxa-6` as in the start line above (it also has `-v pxa-encode:/work/.local/share/pxa`, which holds the encoder and its jobs). If you already mount `-v pxa-config:/work/.config`, there is nothing to copy: keep that line. Forgot it? The old container still has them: `docker stop pxa-6`, then `docker cp -a pxa:/work/.config/pxa/. - | docker cp -a - pxa-6:/pxa-data/config/`, then `docker start pxa-6`. If you update an existing container, keep the `-p` line you have.
+(`pxa` is the name of your container.) Then stop it, but keep it until 6.2 works for you: it is your way back. Start v6.2.0 with the same `-v ...:/pxa-data`, as `pxa-6` as in the start line above (it also has `-v pxa-encode:/work/.local/share/pxa`, which holds the encoder and its jobs). If you already mount `-v pxa-config:/work/.config`, there is nothing to copy: keep that line. Forgot it? The old container still has them: `docker stop pxa-6`, then `docker cp -a pxa:/work/.config/pxa/. - | docker cp -a - pxa-6:/pxa-data/config/`, then `docker start pxa-6`. If you update an existing container, keep the `-p` line you have.
 
-**Docker Compose.** Look into your `docker-compose.yml` first. Is there a line `pxa-config:/work/.config`? Then your settings and chats are safe in that volume and there is nothing to copy. Set `PXA_VERSION=v6.1.0` in your `.env`, then:
+**Docker Compose.** Look into your `docker-compose.yml` first. Is there a line `pxa-config:/work/.config`? Then your settings and chats are safe in that volume and there is nothing to copy. Set `PXA_VERSION=v6.2.0` in your `.env`, then:
 ```bash
 docker compose pull && docker compose up -d
 ```
@@ -83,16 +83,16 @@ docker exec -u 0 pxa sh -c 'mkdir -p /pxa-data/config && cp -a /work/.config/pxa
 ```
 This works only when your compose file has the line `pxa-data:/pxa-data`. Neither of the two lines in your file? Do not update yet, ask us on Discord first. (The compose file on this page has the `pxa-config` line.)
 
-**Joined an earlier beta with coins?** 6.1 is for everybody and needs no coins. Choose the public channel once in the Update window. You do not need to unlock a beta for 6.1.
+**Joined an earlier beta with coins?** 6.2 is for everybody and needs no coins. Choose the public channel once in the Update window. You do not need to unlock a beta for 6.2.
 
 ## Going back
-Your settings, chats and models stay. PXA Zoom Mini stays on your disk and opens in 6.0.1. PXA Kraken stays on your disk too; PXA 6.0.1 opens it but writes much slower with it.
+Your settings, chats and models stay. PXA Zoom Mini and PXA Kraken stay on your disk and open in 6.1.0. PXA Hydra stays on your disk too: PXA 6.1.0 opens it, but on a single 16 GB card it is very slow there.
 
-**From 6.1 to 6.0.1**
-- **Linux:** in Control, open the Update window and press **Go back to 6.0.1**, or run `~/.local/share/pxa/current/bin/pxa-update rollback` in a terminal (no internet needed; it goes back to the version you had before).
-- **Windows:** close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.0.1` in the download folder.
+**From 6.2 to 6.1.0**
+- **Linux:** in Control, open the Update window and press **Go back to 6.1.0**, or run `~/.local/share/pxa/current/bin/pxa-update rollback` in a terminal (no internet needed; it goes back to the version you had before).
+- **Windows:** close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.1.0` in the download folder.
 - **Docker run:** `docker stop pxa-6`, then `docker start pxa-6-old`. Never run both at the same time.
-- **Docker Compose:** to go back, set `PXA_VERSION=v6.0.1` in `.env` and run `docker compose pull && docker compose up -d`.
+- **Docker Compose:** to go back, set `PXA_VERSION=v6.1.0` in `.env` and run `docker compose pull && docker compose up -d`.
 
 **If you came from 5.1.0 and want it back**
 - **Linux**, if you updated from 5.1.0: in PXA Control press **Go back to 5.1.0** in the Update window, or run `~/.local/share/pxa/current/bin/pxa-update rollback` in a terminal (no internet needed).

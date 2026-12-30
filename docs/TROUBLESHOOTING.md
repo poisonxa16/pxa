@@ -1,4 +1,4 @@
-# PXA 6.1 troubleshooting
+# PXA 6.2 troubleshooting
 
 ## Start here
 1. Control's Start button says why it refuses, and the plan names every decision it made. Read that line first.
@@ -44,14 +44,14 @@ Control names the reason:
 ## Linux specifics
 - Check the package: `sha256sum -c <file>.sha256`. Unpack into a new folder.
 - `version GLIBC_x.y not found` at start: the system is older than glibc 2.35. Ubuntu 22.04 and newer, Debian 12, Fedora 36 and RHEL, Rocky or Alma Linux 10 are fine. RHEL, Rocky and Alma Linux 9 have 2.34: use the Docker image there.
-- Updates: `~/.local/share/pxa/current/bin/pxa-update apply`, or accept the update in Control. Both stage in the install folder and roll back if it fails. Going back on Linux: **Go back to 6.0.1** (or 5.1.0, if you updated from it) in the Update window, or `~/.local/share/pxa/current/bin/pxa-update rollback`.
+- Updates: `~/.local/share/pxa/current/bin/pxa-update apply`, or accept the update in Control. Both stage in the install folder and roll back if it fails. Going back on Linux: **Go back to 6.1.0** (or 5.1.0, if you updated from it) in the Update window, or `~/.local/share/pxa/current/bin/pxa-update rollback`.
 - Containers or LXC that pass the driver through without the `nvidia-smi` program: `pxa-launch` finds the GPUs without it.
 - Settings you set in your own shell or service win over the launcher's choice, and the log says which of yours was kept. If an old guide told you to set an environment variable for speed, unset it.
 - Docker: use `--runtime=nvidia` and `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. The API answers on port 8080.
 
 ## Output looks different between runs
 - Several requests in flight at once can give slightly different text for the same prompt. One request at a time repeats exactly.
-- In 6.1 an answer that begins to repeat itself is now often led out of the circle, so it still comes to an end. If a file still repeats, a repeat penalty or DRY sampling helps.
+- From 6.1 on, an answer that begins to repeat itself is now often led out of the circle, so it still comes to an end. If a file still repeats, a repeat penalty or DRY sampling helps.
 
 ## The RTX engine does not start
 The page for it is [RTX.md](RTX.md).
@@ -60,8 +60,8 @@ The page for it is [RTX.md](RTX.md).
 - If it still will not start, open **Launch**, **Advanced settings**, set **RTX engine** to **Off**, and start again.
 
 ## Windows: the start says a port is taken
-- In 6.1 a port that is already in use is named before the start. Close the program that uses it, or pick another port in Launch.
-- **Restart does nothing (6.0.1 and 6.1.0):** Settings > Restart and `pxa restart` say "No PXA Control program was found". Nothing is lost. Close PXA Control and start `pxa` again. The next version repairs it.
+- From 6.1 on, a port that is already in use is named before the start. Close the program that uses it, or pick another port in Launch.
+- **Restart does nothing (6.0.1 and 6.1.0):** Settings > Restart and `pxa restart` say "No PXA Control program was found". Nothing is lost. Close PXA Control and start `pxa` again. 6.2 repairs it.
 
 ## Sharing and privacy
 Turn it off with the anonymous run-stats sharing switch in the Control footer, or "Share anonymous card stats" in the memory boost panel. If you saved "off" earlier it stays off.

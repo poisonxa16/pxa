@@ -1,5 +1,5 @@
 # PXA — the whole stack in one file.
-# PXA_VERSION in an old .env wins over the v6.1.0 default; a file that still says v6.0.1 stays on 6.0.1.
+# PXA_VERSION in an old .env wins over the v6.2.0 default; a file that still says v6.1.0 stays on 6.1.0.
 #
 #   cp .env.example .env     # edit MODELS_DIR, MODEL_FILE and GPUS
 #   docker compose up -d     # the engine, on an OpenAI-compatible port
@@ -30,7 +30,7 @@ services:
   # otherwise.
   # ---------------------------------------------------------------------------
   pxa:
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.1.0}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.2.0}
     container_name: pxa
     restart: unless-stopped
     ports:
@@ -110,7 +110,7 @@ services:
   # ---------------------------------------------------------------------------
   launcher:
     profiles: ["tools"]
-    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.1.0}
+    image: ghcr.io/poisonxa16/pxa:${PXA_VERSION:-v6.2.0}
     entrypoint: ["/opt/pxa/dist/pxa-launch"]
     volumes:
       - ${MODELS_DIR:?set MODELS_DIR in .env}:/models:ro

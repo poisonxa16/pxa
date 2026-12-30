@@ -1,6 +1,6 @@
 # The RTX engine
 
-PXA 6.1 can run a usual GGUF file of Qwen4 35B on one RTX card with the RTX engine. This page says which PC we measured, which file, how much PC memory it needs, what stays on the usual engine and what we did not try.
+PXA 6.2 can run a usual GGUF file of Qwen4 35B on one RTX card with the RTX engine. This page says which PC we measured, which file, how much PC memory it needs, what stays on the usual engine and what we did not try.
 
 **The RTX engine is for the Linux and Windows programs; in Docker the usual engine runs.**
 
