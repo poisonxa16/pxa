@@ -4,7 +4,7 @@ Models quantized to PXA formats by the team, newest first. This page and the Mod
 
 | Model | Notes | Published by | Added | Downloads | Likes | Updated |
 | --- | --- | --- | --- | --- | --- |
-|[Swift-1.5-Qwen3.8-Flash-Next-PXQN2](https://huggingface.co/poisonxa/Swift-1.5-Qwen3.8-Flash-Next-PXQN2) |  | PXANetwork | 2026-10-27 | 1,740 | 1 | 2026-11-04|
+|[Swift-1.5-Qwen3.8-Flash-Next-PXQN2](https://huggingface.co/poisonxa/Swift-1.5-Qwen3.8-Flash-Next-PXQN2) |  | PXANetwork | 2026-10-27 | 1,750 | 1 | 2026-11-04|
 |[PXA-Supporter-Models](https://huggingface.co/poisonxa/PXA-Supporter-Models) |  | PXANetwork | 2026-10-24 | 705 | 6 | 2026-12-21|
 |[Swift-1.5-Qwen3.8-27B-PXQN-OneCard](https://huggingface.co/poisonxa/Swift-1.5-Qwen3.8-27B-PXQN-OneCard) |  | PXANetwork | 2026-10-01 | 1,686 | 2 | 2026-11-04|
 |[Qwen3.8-27B-PXQN-OneCard](https://huggingface.co/poisonxa/Qwen3.8-27B-PXQN-OneCard) |  | PXANetwork | 2026-09-30 | 2,216 | 2 | 2026-11-04|
