@@ -107,7 +107,9 @@ New text is level on that card (about 129 for both).
 ## The headliners
 
 ### PXA Hydra: a 95B model on one 16 GB card
-<p align="center"><a href="https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS"><img src="docs/img/hydra-banner.jpg" width="82%" alt="PXA Hydra, a long-horizon agentic beast. Top speed with PXA 6.2, up to, in tokens a second: two Tesla V100 134, two Tesla P100 107, one Tesla V100 114, one Tesla P100 88. Everyday text: 127, 104, 62 to 65, 48. Good at agents, code and long jobs."></a></p>
+<p align="center"><a href="https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS"><img src="docs/img/hydra-banner.jpg" width="82%" alt="PXA Hydra, a long-horizon agentic beast. Coming soon: PXA 6.3. Top speed with PXA 6.3, up to, in tokens a second: two Tesla P100 197, one Tesla P100 170, two Tesla V100 134, one Tesla V100 114. Everyday text: 130, more than 100, 130, 62 to 65. New are the two P100 speeds. Good at agents, code and long jobs."></a></p>
+
+<p align="center"><sub>Coming soon: PXA 6.3. The speeds in the picture are PXA 6.3 on Linux and Docker; with today's PXA 6.2 everyday text runs at about 127 on two Tesla V100, 104 on two Tesla P100, 62 to 65 on one Tesla V100 and 48 on one Tesla P100. The new speed is on the P100 so far; the V100 runs as with 6.2 and reads about twice as fast as a P100.</sub></p>
 
 **PXA Hydra** is our strongest model for agents and code: 95 billion weights in one file of 25.2 GB. It reads your files, writes the code, runs the tests and tries again until the job is done. It finished **72 of 72** agent jobs, solved **166 of 192** hard tasks (PXA Kraken 164) and **13 of 28** jobs in a terminal (PXA Kraken 8), and wrote less than half as much there. It keeps its thoughts short by itself.
 
