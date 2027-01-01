@@ -1,6 +1,6 @@
 # How to use every feature
 
-This page covers each PXA 6.2 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
+This page covers each PXA 6.3 feature in the same four parts: what it does, how to use it in PXA Control, how to use it from the command line, and how to turn it off. Command lines run from the folder you unpacked, for example `./pxa`.
 
 Other guides: Getting Started (first model to first chat), Setup Guide (install, drivers, cards, models, updates), Troubleshooting (symptom to fix).
 
@@ -34,8 +34,8 @@ Other guides: Getting Started (first model to first chat), Setup Guide (install,
 **Command line.**
 
 ```
-tar xzf pxa-v6.2.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
-cd pxa-v6.2.0
+tar xzf pxa-v6.3.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz
+cd pxa-v6.3.0
 ./pxa --doctor
 ./pxa
 ```
@@ -75,9 +75,9 @@ cd pxa-v6.2.0
 
 ## Horizon (long memory)
 
-**What it does.** Horizon keeps the useful parts of a very long chat when the context would not otherwise fit on the card. When the whole context fits, the normal cache runs. Horizon, the long memory, is on by itself with Qwen4 35B on one 16 GB P100 or V100, in a start without the picture part. A short chat runs as before, a long one simply goes on. In other starts you switch it on in Control, where the model supports it (Qwen4 35B: on a 16 GB card).
+**What it does.** Horizon keeps the useful parts of a very long chat when the context would not otherwise fit on the card. When the whole context fits, the normal cache runs. Horizon, the long memory, is on by itself with Qwen4 35B on one 16 GB P100 or V100, in a start without the picture part, and with PXA Kraken there for a chat longer than 262,144 tokens. A short chat runs as before, a long one simply goes on. In other starts you switch it on in Control, where the model supports it (Qwen4 35B: on a 16 GB card).
 
-With Long memory set to On or Auto and Context on automatic, a chat starts at full speed with drafting. A chat that gets longer than the card holds goes on in long memory, and it no longer ends with an error where the card's memory ends. Long chats that go on in Horizon keep drafting. The same holds when you switch the long memory on yourself, as long as one chat writes at a time. On one GTX 1080 Ti drafting still rests while a chat is longer than the card holds: writing runs at the plain speed of the model there, and drafting is back when the chat fits the card again.
+With Long memory set to On or Auto and Context on automatic, a chat starts at full speed with drafting. A chat that gets longer than the card holds goes on in long memory, and it no longer ends with an error where the card's memory ends. Since 6.3 the long memory takes the chat over as it stands; before, PXA read the whole chat again. If you switch thinking on or off in a very long chat, PXA reads the whole chat once more. On Windows, long memory starts switched off. Long chats that go on in Horizon keep drafting. The same holds when you switch the long memory on yourself, as long as one chat writes at a time. On one GTX 1080 Ti drafting still rests while a chat is longer than the card holds: writing runs at the plain speed of the model there, and drafting is back when the chat fits the card again.
 
 On one GTX card with 11 or 12 GB you switch it on yourself: Control, Horizon, On. The plain start keeps the whole card for speed there. With long memory on, a small part of the model moves into the PC's memory, so short chats write slower (one GTX 1080 Ti, Qwen4 35B: the card itself holds 32,768 tokens; after that it writes about 30 tokens a second and reads about 115). Drafting rests in the long memory there.
 
@@ -298,7 +298,7 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
 1. Pick the server and a range (1 h, 24 h or 7 d).
 2. To measure: set warm-up seconds and reps, then press **Run benchmark**. Prose, edit and long prompts are used. The result also shows the speed of a long answer (512 tokens).
 3. History lists runs with the model, cards, MTP, split and KV choices.
-4. After a run, **Check the community high-score board** asks the public board about your setup. Nothing is sent until you press **Submit to the board**. **Not now** skips it.
+4. After a run, **Share this result** asks the public board about your setup. The button stays until the result is sent, and it takes every result, a record or not. Nothing is sent until you press **Submit to the board**. **Not now** skips it.
 
 **Command line.** A command-line bench tool is in the package (it takes the same `-sm`, `-ngl`, `-fa`, `-b`, `-ub` flags). A no-drafting run: `./run-server.sh -m model.gguf -ngl 99 -c 8192 -fa on --spec-type none`.
 
@@ -349,9 +349,9 @@ Repeat `--hot-model NAME=PATH` for each extra file. Qwen-family models are suppo
 | Cards | What the engine does |
 |---|---|
 | 1 card | Everything runs. Large mixture-of-experts models use the expert cache and system RAM. PXA Hydra (95B, 25.2 GB) on one 16 GB card: the parts your text needs most move onto the card while you chat. It needs about 24 GB of free PC memory and holds chats of 65,536 tokens. |
-| 2 Tesla P100 (Linux and Docker) | Qwen4 35B, PXA Hydra and Mistral 5 Nano 95B run on both cards together by themselves. PXA Hydra (new in 6.2) writes about 104 tokens a second and reads about 910; it needs a PC with 32 GB of memory or more, is for one chat at a time, up to 65,536 tokens, and does not draft there yet. On two P100, PXA 6.1 writes about 100 tokens a second with Mistral 5 Nano 95B (code about 126) and reads about 1,160. Mistral 5 Nano files by other makers need a PC with 48 GB of memory or more for that, and get the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
+| 2 Tesla P100 (Linux and Docker) | Qwen4 35B, PXA Hydra and Mistral 5 Nano 95B run on both cards together by themselves. Qwen4 35B, 12.95 GB file, writes everyday text at about 240 tokens a second. This is the 12.95 GB file called `16GB-card-best-quality-needs-6.0`, the fastest one on two P100; the 18.59 GB file for two cards and the one-card files with `needs-6.0.1` in the name use both cards together too. PXA Hydra writes about 130 tokens a second, about 137 when it changes a file that stands in the chat, and reads about 910; it needs a PC with 32 GB of memory or more, is for one chat at a time, up to 65,536 tokens. A chat that outgrows that window goes on by itself with 262,144 tokens, on one of the two cards. That change is one wait of about two and a half minutes and needs about 24 GB of free PC memory. Behind it PXA Hydra keeps drafting, but writes slower than on both cards. On two P100, PXA 6.1 writes about 100 tokens a second with Mistral 5 Nano 95B (code about 126) and reads about 1,160. Mistral 5 Nano files by other makers need a PC with 48 GB of memory or more for that, and get the setting from our server at the start; without internet set **Two cards, fast engine** to **On** (**Launch**, **Advanced settings**), or put `PXA_SW_PAIR_ENGINE=1` in front of the start command. |
 | 3 Tesla P100 | Mistral 5 Nano 95B, tried, layer split. |
-| 2 Tesla V100 (Linux and Docker) | PXA Hydra (new in 6.2) runs on both cards together by itself. It writes about 130 tokens a second and reads about 1,800, with the same limits as on two P100: both cards free and able to read each other's memory, a PC with 32 GB of memory or more, one chat at a time, up to 65,536 tokens, no drafting yet. With `--np 2` or `PXA_SW_PAIR_ENGINE=0` it takes layer split with a window of 131,072 tokens. Other files bigger than one card: layer split. |
+| 2 Tesla V100 (Linux and Docker) | PXA Hydra runs on both cards together by itself. It writes about 144 tokens a second and reads about 1,840, with the same limits as on two P100: both cards free and able to read each other's memory, a PC with 32 GB of memory or more, one chat at a time, up to 65,536 tokens. A longer chat goes on by itself on one card, as with two P100. With `--np 2` or `PXA_SW_PAIR_ENGINE=0` it takes layer split with a window of 131,072 tokens. Qwen4 35B (our files of 10.00, 12.95 and 18.59 GB) and PXA Zoom Mini run on both cards together by themselves too: everyday text at about 265 tokens a second. Other files bigger than one card: layer split. |
 | 2 V100 (Windows) | Layer split for files bigger than one card, PXA Hydra too. |
 | Other sets (a P100 with a V100, four or more cards, a PCIe link narrower than x4) | Layer split. Not measured. |
 

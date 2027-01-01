@@ -1,4 +1,4 @@
-# PXA 6.2 troubleshooting
+# PXA 6.3 troubleshooting
 
 ## Start here
 1. Control's Start button says why it refuses, and the plan names every decision it made. Read that line first.
@@ -31,6 +31,8 @@
 - On P100 and V100 the first Mem Boost start on a card checks it, which takes a while. That is expected, and in Docker the health check shows unhealthy until it finishes. You can cancel and the card keeps the last safe result.
 - Other heavy work on the CPU can slow some multi-card setups.
 
+With the model on a slow disk the first minutes after a start can be much slower: the program already answers while the word table is still being read into PC memory. Give it a few minutes, or put the model on an SSD.
+
 ## Mem Boost says it cannot run
 Control names the reason:
 - Service not installed: install the Mem Boost helper from the Mem Boost tab in Control.
@@ -44,7 +46,7 @@ Control names the reason:
 ## Linux specifics
 - Check the package: `sha256sum -c <file>.sha256`. Unpack into a new folder.
 - `version GLIBC_x.y not found` at start: the system is older than glibc 2.35. Ubuntu 22.04 and newer, Debian 12, Fedora 36 and RHEL, Rocky or Alma Linux 10 are fine. RHEL, Rocky and Alma Linux 9 have 2.34: use the Docker image there.
-- Updates: `~/.local/share/pxa/current/bin/pxa-update apply`, or accept the update in Control. Both stage in the install folder and roll back if it fails. Going back on Linux: **Go back to 6.1.0** (or 5.1.0, if you updated from it) in the Update window, or `~/.local/share/pxa/current/bin/pxa-update rollback`.
+- Updates: `~/.local/share/pxa/current/bin/pxa-update apply`, or accept the update in Control. Both stage in the install folder and roll back if it fails. Going back on Linux: **Go back to 6.2.0** (or 5.1.0, if you updated from it) in the Update window, or `~/.local/share/pxa/current/bin/pxa-update rollback`.
 - Containers or LXC that pass the driver through without the `nvidia-smi` program: `pxa-launch` finds the GPUs without it.
 - Settings you set in your own shell or service win over the launcher's choice, and the log says which of yours was kept. If an old guide told you to set an environment variable for speed, unset it.
 - Docker: use `--runtime=nvidia` and `NVIDIA_VISIBLE_DEVICES=GPU-<uuid>`. The API answers on port 8080.

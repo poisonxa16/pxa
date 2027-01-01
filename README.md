@@ -1,8 +1,19 @@
-<p align="center"><a href="https://github.com/poisonxa16/pxa/releases/latest"><img src="docs/img/pxa-62.webp" width="100%" alt="PXA Engine 6.2, with PXA Hydra. Big models. Old cards. Full speed. Free for your own NVIDIA card, on Linux, Windows and Docker. PXA Hydra writes 127 tokens a second on two Tesla V100 (44 with 6.1), 104 on two Tesla P100 (45 with 6.1), 62 to 65 on one Tesla V100 (36 with 6.1) and 48 on one Tesla P100. It solved 166 of 192 hard coding tasks and 72 of 72 agent jobs."></a></p>
+<p align="center"><a href="https://github.com/poisonxa16/pxa/releases/latest"><img src="docs/img/pxa-63.webp" width="100%" alt="PXA Engine 6.3, with PXA Hydra. Big models. Old cards. Full speed. Free for your own NVIDIA card, on Linux, Windows and Docker. Tokens a second, everyday text: Qwen4 35B on two Tesla V100 265 (175 with 6.2) and 574 for short tasks (299 with 6.2), PXA Hydra on one Tesla V100 106 (62 with 6.2), on two Tesla V100 144 (130 with 6.2), Qwen4 35B on two Tesla P100 240 (169 with 6.2) and 502 for short tasks (368 with 6.2), PXA Hydra on one Tesla P100 102 (49 with 6.2), on two Tesla P100 130 (103 with 6.2), all on Linux and Docker. It solved 166 of 192 hard coding tasks and 71 of 72 agent jobs."></a></p>
 
 # PXA
 
-**Your old NVIDIA card runs a 35B model at 81 to 190 tokens a second.** You read about 5 a second. PXA is a free engine with its own app for the Tesla P100 and V100, GTX 10-series and RTX cards. It runs on your own PC, and your chats stay there.
+**One free program for almost everything you want to run on your own NVIDIA card.** Pick a model, press Start. It runs on your own PC, and your chats stay there.
+
+- **Models:** Qwen4 35B, Muse Glimmer 1.5, Mistral 5 Nano 95B, Gemma 4, Inkling 2, the usual GGUF files, and our own PXA Hydra, PXA Kraken and PXA Zoom Mini. A model may be bigger than your card: the rest waits in PC memory.
+- **Cards:** Tesla P100 and V100, GTX 10 series, RTX 20 to 40, one card or several. PXA finds the settings for your cards by itself and shows you why.
+- **Long chats:** with Qwen4 35B on one 16 GB P100 or V100 a chat simply goes on when the card is full, up to a million tokens (Linux and Docker). Save a book or a project and open it again in seconds.
+- **In one window:** chat in your browser, pictures, your own files, model downloads, ready settings for coding tools, an address in the OpenAI and the Anthropic form, and the encoder to make your own small files.
+- **Linux, Windows and Docker.** New settings arrive without a new version, and one press takes you back.
+- **Help** on [Discord](https://discord.pxanetwork.com) at any hour. A part of the help desk is automatic, and we read along.
+
+**We're not always the fastest, but we're faster than most.** We measured that on our own cards with Qwen4 35B, on one P100, on two P100 and on one V100, every engine with its own file and its best settings. For one card and one model there can be an engine made for just that pair; with PXA you do not have to change the program for the next model.
+
+**Your old card runs a 35B model at 81 to 190 tokens a second.** You read about 5 a second.
 
 | **190** tokens a second | **Nearly 2 times** llama.cpp | **9.76 million** tokens in one chat |
 |:--:|:--:|:--:|
@@ -19,7 +30,6 @@
 
 **[Download](https://github.com/poisonxa16/pxa/releases/latest)** · **[Start in 5 minutes](#start-in-5-minutes)** · [Films: getting started](https://pxa.pxanetwork.com/getting-started/) · [Every feature](docs/FEATURES.md) · [Troubleshooting](https://pxa.pxanetwork.com/troubleshooting/) · [How we measure](docs/HOW-WE-MEASURE.md)
 
-
 ## What your card can do
 
 Pick your card, take the file in the row. PXA picks the settings by itself.
@@ -28,21 +38,22 @@ Pick your card, take the file in the row. PXA picks the settings by itself.
 |:--|:--|--:|--:|:--|
 | Tesla V100 16 GB | Qwen4 35B, 10.0 GB on the card | **190** | 5,800 | 1 million tokens by itself, 10 million by hand (Linux, Docker) |
 | Tesla P100 16 GB | Qwen4 35B, 10.0 GB on the card | **131** | 1,480 | 1 million tokens by itself, 10 million by hand (Linux, Docker) |
-| Two Tesla P100 | Qwen4 35B in 4 or 5 bit | **167** | 2,140 | 1 million tokens by itself, 10 million by hand (Linux, Docker) |
+| Two Tesla V100 (Linux and Docker) | Qwen4 35B, 12.95 GB file called `16GB-card-best-quality-needs-6.0` | **265** | 5,040 | 1 million tokens by itself (Linux, Docker) |
+| Two Tesla P100 (Linux and Docker) | Qwen4 35B, 12.95 GB file | **240** | 2,100 | 1 million tokens by itself, 10 million by hand (Linux, Docker) |
 | GTX 1080 Ti 11 GB | Qwen4 35B, 10.0 GB on the card | **81** | 872 | Switch Horizon on in Control: up to 1 million tokens. The card itself holds 32,768; after that it writes about 30 and reads about 115 |
 | RTX 3080 Ti 12 GB, Windows | PXA Zoom Mini, or Qwen4 35B 10.0 GB on the card | **about 185** (word table in PC memory, `--no-mmap`) | 870 | 32,768 tokens |
-| Tesla V100, for code | [PXA Kraken](https://huggingface.co/poisonxa/PXA-Kraken-30B-PXQS) (file PXA-Kraken-30B-PXQS.gguf, 10.95 GB, 7.62 GB on the card; pictures with mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf) | **102** everyday, **134** code | about 1,000 | 262,144 tokens (65,536 with pictures) |
+| Tesla V100, for code | [PXA Kraken](https://huggingface.co/poisonxa/PXA-Kraken-30B-PXQS) (file PXA-Kraken-30B-PXQS.gguf, 10.95 GB, 7.62 GB on the card; pictures with mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf) | **102** everyday, **134** code | about 1,200 | 262,144 tokens (65,536 with pictures) |
 | Tesla P100, for code | PXA Kraken | **62** everyday, **73** code | 226 | 262,144 tokens (65,536 with pictures) |
 | GTX 1080 Ti, for code | PXA Kraken | **60** everyday, **71** code | 290 | 32,768 tokens |
 | One Tesla V100 32 GB, for agents and code | [PXA Hydra](https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS), 95B, one file of 25.2 GB | **75** | 2,630 | 65,536 tokens |
 | One card with 24 GB (tested with 24 GB of a V100 32 GB), for agents and code | PXA Hydra | **75** | 2,622 | 65,536 tokens |
-| Two Tesla V100 16 GB, for agents and code | PXA Hydra | **about 130** | about 1,800 | 65,536 tokens |
-| Two Tesla P100 16 GB, for agents and code | PXA Hydra | **104** | 910 | 65,536 tokens |
-| **One** Tesla V100 16 GB, for agents and code | PXA Hydra, the rest of it in PC memory (about 24 GB free) | **62 to 65** | about 2,000 | 65,536 tokens |
-| **One** Tesla P100 16 GB, for agents and code | PXA Hydra, the rest of it in PC memory (about 24 GB free) | **about 48** | about 840 | 65,536 tokens |
+| Two Tesla V100 16 GB, for agents and code | PXA Hydra | **about 144** | about 1,840 | 65,536 tokens, then up to 262,144 by itself on one card (Linux, Docker) |
+| Two Tesla P100 16 GB, for agents and code (Linux and Docker) | PXA Hydra | **130** | 910 | 65,536 tokens, then up to 262,144 by itself on one card |
+| **One** Tesla V100 16 GB, for agents and code | PXA Hydra, the new file with the drafter inside, the rest of it in PC memory (about 24 GB free) | **106**, code about 136 (Linux and Docker) | about 1,850 | 65,536 tokens, then up to 262,144 by itself (Linux, Docker) |
+| **One** Tesla P100 16 GB, for agents and code | PXA Hydra, the new file with the drafter inside, the rest of it in PC memory (about 24 GB free) | **about 102**, code about 122 (Linux and Docker) | about 841 | 65,536 tokens, then up to 262,144 by itself (Linux, Docker) |
 | any card with 11 GB or more, for code | [PXA Zoom Mini](https://huggingface.co/poisonxa/PXA-Zoom-Mini-PXQS) | **178** V100, **141** P100, **81** GTX 1080 Ti | | |
 
-<sub>Everyday texts with drafting on, always the mean, never the best run. The reading numbers are from the same files; for PXA Hydra the text had about 8,000 tokens. In a very long chat one P100 writes slower with it, about 35. Earlier tables and method: [6.0.1](measurements/6.0.1.md), [6.0.0](measurements/6.0.0.md), [RTX](docs/RTX.md). Your numbers will differ with your PC.</sub>
+<sub>**Two Tesla P100, Qwen4 35B:** the number is from the 12.95 GB file called `16GB-card-best-quality-needs-6.0`, the fastest one on two P100; the 18.59 GB file for two cards and the one-card files with `needs-6.0.1` in the name use both cards together too.<br>Everyday texts with drafting on, always the mean, never the best run. The reading numbers are from the same files; for PXA Hydra the text had about 8,000 tokens. In a chat longer than 65,536 tokens one P100 writes about 75 with it. Earlier tables and method: [6.0.1](measurements/6.0.1.md), [6.0.0](measurements/6.0.0.md), [RTX](docs/RTX.md). Your numbers will differ with your PC.</sub>
 
 ## PXA against the others
 
@@ -59,13 +70,12 @@ Speed first. Same card, same size of file, the engines took turns on our machine
 
 <sub>Measured on December 26, 2026 on our machine. Ten everyday and coding prompts, answers of 540 tokens, temperature 0.7, drafting on in both, the same word table in PC memory, the engines took turns. llama.cpp was build b13721 with the start options that came out best when we tried several, PXA ran with its defaults. [The whole test](https://www.reddit.com/comments/1yth6tk/).</sub>
 
-
 The table above is our own measurement on our machine, with the card, file and version named. Other engines publish their own speed numbers with their own files and ways of measuring, so we do not set them side by side here. Below, inside the comparison, are two races we ran ourselves, with the rows where we lead.
 
 What you get, feature by feature. A cell for another engine is what its own public pages say, read on December 28, 2026. A row where another engine is ahead stays in.
 
 <!-- compare:start -->
-| | PXA 6.2 | llama.cpp | Ollama | LM Studio | Strata | Scream | Neo |
+| | PXA 6.3 | llama.cpp | Ollama | LM Studio | Strata | Scream | Neo |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | Licence | Docs MIT; programs free to use under our licence | MIT | MIT (cloud plans are separate) | Closed app; local use is free, paid plans are cloud plans | MIT | MIT | MIT |
 | How you chat | Desktop app (Control) | Browser chat page | Desktop app and command line | Desktop app | Browser page | Command line | Command line and a web page |
@@ -107,28 +117,27 @@ New text is level on that card (about 129 for both).
 ## The headliners
 
 ### PXA Hydra: a 95B model on one 16 GB card
-<p align="center"><a href="https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS"><img src="docs/img/hydra-banner.jpg" width="82%" alt="PXA Hydra, a long-horizon agentic beast. Coming soon: PXA 6.3. Top speed with PXA 6.3, up to, in tokens a second: two Tesla P100 197, one Tesla P100 170, two Tesla V100 134, one Tesla V100 114. Everyday text: 130, more than 100, 130, 62 to 65. New are the two P100 speeds. Good at agents, code and long jobs."></a></p>
+<p align="center"><a href="https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS"><img src="docs/img/hydra-banner.jpg" width="82%" alt="PXA Hydra, a long-horizon agentic beast. Top speed with PXA 6.3, changing a file, average of five, in tokens a second: two Tesla P100 198, one Tesla P100 166, two Tesla V100 273, one Tesla V100 175. Everyday text: 130, 102, 144, 106. Good at agents, code and long jobs."></a></p>
 
-<p align="center"><sub>Coming soon: PXA 6.3. The speeds in the picture are PXA 6.3 on Linux and Docker; with today's PXA 6.2 everyday text runs at about 127 on two Tesla V100, 104 on two Tesla P100, 62 to 65 on one Tesla V100 and 48 on one Tesla P100. The new speed is on the P100 so far; the V100 runs as with 6.2 and reads about twice as fast as a P100.</sub></p>
+**PXA Hydra** is our strongest model for agents and code: 95 billion weights in one file of 25.2 GB. It reads your files, writes the code, runs the tests and tries again until the job is done. On one Tesla V100 with PXA 6.3 it finished **71 of 72** agent jobs. It solved **164 of 192** hard tasks there (166 with the usual engine, PXA Kraken 164) and **13 of 28** jobs in a terminal (PXA Kraken 8), and wrote less than half as much there. It keeps its thoughts short by itself.
 
-**PXA Hydra** is our strongest model for agents and code: 95 billion weights in one file of 25.2 GB. It reads your files, writes the code, runs the tests and tries again until the job is done. It finished **72 of 72** agent jobs, solved **166 of 192** hard tasks (PXA Kraken 164) and **13 of 28** jobs in a terminal (PXA Kraken 8), and wrote less than half as much there. It keeps its thoughts short by itself.
+It lies whole on one card with 24 GB or more, or on two 16 GB cards, in a PC with 32 GB of memory or more. Since 6.2 it also runs on **one single 16 GB card**. The parts your text needs most move onto the card while you chat, and the rest stays in PC memory. Nothing to switch on.
 
-It lies whole on one card with 24 GB or more, or on two 16 GB cards, in a PC with 32 GB of memory or more. New in 6.2: it also runs on **one single 16 GB card**. The parts your text needs most move onto the card while you chat, and the rest stays in PC memory. Nothing to switch on.
+**Two P100 or two V100:** both cards work on every word together, by itself. Two P100 write about 130 tokens a second and two V100 about 144, instead of about 45. In a long chat two P100 still write about 85 (behind 65,000 tokens) and two V100 about 116 (behind 58,000). Two P100 read long texts at about 910 instead of about 580, two V100 at about 1,840, level with 6.1. It needs Linux or Docker, both cards free and able to read each other's memory, and a PC with 32 GB of memory or more. It is for one chat at a time. When two P100 change a file that stands in the chat, they write about 137 (new in 6.3).
 
-**Two P100 or two V100:** both cards work on every word together, by itself. Two P100 write about 104 tokens a second and two V100 about 130, instead of about 45. In a long chat two P100 still write about 85 (behind 65,000 tokens) and two V100 about 116 (behind 58,000). Two P100 read long texts at about 910 instead of about 580, two V100 at about 1,800, level with 6.1. It needs Linux or Docker, both cards free and able to read each other's memory, and a PC with 32 GB of memory or more. It is for one chat at a time.
-
-| PXA Hydra on one 16 GB card | PXA 6.1 | PXA 6.2 |
+| PXA Hydra on one 16 GB card | before | PXA 6.3 |
 |:--|--:|--:|
-| Tesla V100, writing | 36 | **62 to 65** |
-| Tesla V100, changing code that stands in the chat | | **about 97** |
-| Tesla V100, reading | 26 | **about 2,000** |
-| Tesla P100, writing | | **48** |
-| Tesla P100, reading | | **840** |
+| Tesla V100, writing (6.2 before) | 62 | **106** |
+| Tesla V100, code (6.2 before) | 67 | **136** |
+| Tesla V100, reading (6.2 before) | 2,070 | 1,850 |
+| Tesla P100, writing (6.2 before) | 49 | **102** |
+| Tesla P100, code (6.2 before) | 50 | **122** |
+| Tesla P100, reading (6.2 before) | 849 | 841 |
 
-<sub>Tokens a second, everyday texts. In a very long chat one P100 writes slower, about 35 tokens a second; one V100 stays at about 62. You need about 24 GB of free PC memory. On an RTX card with 12 GB PXA Hydra starts, but writes only about 8 tokens a second: take PXA Zoom Mini there. We have no numbers yet for RTX cards with 16 GB or more.</sub>
+<sub>Tokens a second, everyday texts. The V100 and P100 numbers are with the new file, which has the drafter inside, on Linux and Docker. In a chat longer than 65,536 tokens one P100 writes about 75 tokens a second. You need about 24 GB of free PC memory on a V100 and about 24 on a P100. On an RTX card with 12 GB PXA Hydra starts, but writes only about 8 tokens a second: take PXA Zoom Mini there. We have no numbers yet for RTX cards with 16 GB or more.</sub>
 
 ### Horizon: a whole book or a whole codebase in one chat
-A chat that is longer than the card holds simply goes on, up to a million tokens by itself and up to 10 million by hand on Linux and Docker. We read 9.76 million tokens on one V100 in 90 minutes and it found 39 of 40 hidden codes. Long chats that go on in Horizon keep drafting on a Tesla P100 and a Tesla V100. The same holds when you switch the long memory on yourself, as long as one chat writes at a time. On a GTX 1080 Ti drafting still rests there, so writing is slower. 
+A chat that is longer than the card holds simply goes on, up to a million tokens by itself and up to 10 million by hand on Linux and Docker. On Windows, long memory starts switched off. Since 6.3 there is no long pause any more when a chat with Qwen4 35B outgrows the card: the long memory takes it over as it stands. We read 9.76 million tokens on one V100 in 90 minutes and it found 39 of 40 hidden codes. Long chats that go on in Horizon keep drafting on a Tesla P100 and a Tesla V100. The same holds when you switch the long memory on yourself, as long as one chat writes at a time. On a GTX 1080 Ti drafting still rests there, so writing is slower. 
 
  [How to](docs/FEATURES.md#horizon-long-memory)
 
@@ -144,7 +153,7 @@ When you ask for a change in code or text that already stands in the chat, PXA n
 
 <sub>Tokens a second while the model writes the changed file, our two tests: a code file and a document. Your numbers will differ with your text.</sub>
 
-Two long chats at once with Qwen4 35B (`--np 2`): new in 6.2, both keep drafting. Together they write **133** tokens a second on one V100 (66 with 6.1) and **115** on one P100 (50 with 6.1), measured with Qwen4 35B, 10.00 GB file.
+Two long chats at once with Qwen4 35B (`--np 2`): both keep drafting. Together they write **133** tokens a second on one V100 (66 with 6.1) and **115** on one P100 (50 with 6.1), measured with Qwen4 35B, 10.00 GB file.
 
 A chat that cuts out an old thought of the model, or an old tool result, goes on in seconds instead of minutes: on one Tesla P100 with a chat of 52,000 tokens, 260 seconds became 1.7 seconds.
 
@@ -173,7 +182,7 @@ It solves **50 of 52** programming jobs with several steps, our normal file of t
 > [Fightplane on Reddit](https://www.reddit.com/r/PXANetwork/comments/1yu93kt/), GTX 1080 Ti, coding with Cline
 
 ### Two cards as one
-Two Tesla P100s work on one model together: **167** tokens a second with the 4 bit file (160 with the 5 bit file, 133 with the 10.00 GB file). New in 6.2: PXA Hydra, about 104, and about 130 on two Tesla V100. Linux and Docker.
+Two Tesla P100s work on one model together. Qwen4 35B, 12.95 GB file: **240** tokens a second with everyday text, 368 for a new program, 502 for short tasks. PXA Hydra: about 130, and about 144 on two Tesla V100. Linux and Docker. The Qwen4 35B speeds are from the 12.95 GB file called `16GB-card-best-quality-needs-6.0`, the fastest one on two P100; the 18.59 GB file for two cards and the one-card files with `needs-6.0.1` in the name use both cards together too.
 
 ### The RTX engine
 One RTX card with 8 GB or more runs a usual GGUF of Qwen4 35B at about **200** tokens a second (RTX 3080 Ti, Windows, measured with 6.0.1). PXA fetches the add-on by itself, once. [What we tried and what not](docs/RTX.md)
@@ -211,7 +220,7 @@ Docker:
 ```bash
 docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g -p 127.0.0.1:7777:7777 -p 8080:8080 \
     -v /path/to/models:/models -v pxa-data:/pxa-data -v pxa-encode:/work/.local/share/pxa \
-    ghcr.io/poisonxa16/pxa:v6.2.0 gui
+    ghcr.io/poisonxa16/pxa:v6.3.0 gui
 ```
 
 **2. Get a model.** PXA Control opens in your browser (Docker: `http://localhost:7777`). On **Home**, press **Get a model**, pick one, then **Start**. PXA picks the settings for your card by itself.
@@ -239,18 +248,41 @@ About half of each Qwen4 download is a word table that stays in PC memory or on 
 - **The best settings for your card, picked for you.** You press Start, PXA does the rest. New speed settings arrive over the air, without a new version.
 - **Very long chats on one 16 GB card.** On Linux and in Docker a chat with Qwen4 35B simply goes on when the card is full, up to a million tokens. By hand you can go to 10 million: we read 9.76 million tokens on one V100 in 90 minutes, and it found 39 of 40 hidden codes.
 - **Save a book or a whole codebase, open it any time.** What the model has read once stays on your PC and opens again in one click, in seconds, without being read a second time. It works in every program you have connected, not only in our chat.
-- **Two old cards as one.** Two Tesla P100s work on one model at the same time. With PXA Hydra two Tesla V100s do too.
+- **Two old cards as one.** Two Tesla P100s work on one model at the same time. Two Tesla V100s do too, with PXA Hydra, Qwen4 35B and PXA Zoom Mini.
 - **Works with your tools.** An OpenAI-compatible port, a [free plugin for OpenCode](opencode/README.md), and a Connect page with the lines to paste for other apps.
 - **Watch it think, talk hands free, ask your own files, look at pictures.** All in Labs, each with its own switch.
 - **Repair and Mem Boost.** Repair finds and helps fix an unstable card. Mem Boost (supporter reward) makes memory-heavy runs faster on P100 and V100 and watches the card for errors the whole time.
 - **Make your own files.** The encoder is built in. Making PXQ and PXQN files is free.
 - **Free, for everybody.** Nobody has to donate. Donations fund the testing, and come back as coins for supporter rewards.
 
+## New in 6.3
+
+- **Qwen4 35B on two Tesla V100 (Linux and Docker):** everyday text at about 265 tokens a second instead of 175, short tasks at about 574 instead of 299. Both cards work on every word together, by itself, with our files of 10.00, 12.95 and 18.59 GB and with PXA Zoom Mini.
+- **PXA Hydra on one Tesla V100:** everyday text at about 106 tokens a second instead of 62, code at about 136 instead of 67. It reads a new long text about a tenth slower than with 6.2 (about 1,850 tokens a second instead of 2,070), but writes much faster (everyday text about 106 instead of 62), so most answers are still done sooner.
+- **PXA Hydra on two Tesla V100 (Linux and Docker):** everyday text at about 144 tokens a second instead of 130, code at about 141 instead of 128.
+- **Reading on V100:** Qwen4 35B on two V100 reads a 12,000-token text at about 6,100 tokens a second (6.2: 5,600) and an 8,000-token text at about 5,300 (6.2: 5,800). PXA Kraken on one V100 reads at about 1,200 instead of 1,008.
+- **Qwen4 35B on two Tesla P100** (Qwen4 35B, 12.95 GB file, Linux and Docker): short tasks at about 502 tokens a second instead of 368, a new program at about 368 instead of 277, everyday text at about 240 instead of 169, in German about 213 instead of 146. This is the 12.95 GB file called `16GB-card-best-quality-needs-6.0`, the fastest one on two P100; the 18.59 GB file for two cards and the one-card files with `needs-6.0.1` in the name use both cards together too.
+- **Qwen4 35B on two P100, the one-card files too (Linux and Docker):** the files with `needs-6.0.1` in the name use both cards together now. Everyday text, tokens a second: the 12.95 GB file about 205 instead of 113, the 10.00 GB file about 240 instead of 114.
+- **PXA Hydra on one Tesla P100 writes much faster** (Linux and Docker). It guesses the next words ahead now and checks every one of them. Everyday text at about 102 tokens a second instead of 49, code at about 122 instead of 50, long answers at about 113 instead of 52. Take the new file [`PXA-Hydra-95B-PXQS-v2.gguf`](https://huggingface.co/poisonxa/PXA-Hydra-95B-PXQS), the drafter lies inside; with the file you have it is about 72.
+- **More for Hydra on one P100:** it keeps drafting with a repeat penalty, and it loses less when other programs run or the processor has few cores.
+- **PXA Hydra on two P100 (Linux and Docker):** everyday text at about 130 tokens a second instead of 103, code at about 121 instead of 101, and about 137 instead of 90 when it changes a file that stands in the chat.
+- **Very long chats with PXA Kraken.** The card's own memory holds 262,144 tokens. A longer chat goes on in the long memory by itself (one 16 GB P100 or V100, Linux and Docker). In our test a chat grew to about 274,000 tokens, and all 24 facts we had hidden in it were still found.
+- **A longer chat, by itself.** PXA Hydra starts with a window of 65,536 tokens. A chat that outgrows it on one 16 GB P100 or V100 goes on by itself with 262,144 tokens and keeps drafting. That change is one wait, about two and a half minutes on a P100. Behind it PXA Hydra writes slower than before: everyday text at about 75 tokens a second on a P100. You can also start with the longer window: in our test one chat grew to about 254,000 tokens that way, and at the end PXA Hydra still knew all four things we asked for, from the beginning, the middle and the end.
+- **Qwen4 35B on two cards, long chats:** a chat that outgrows their window keeps drafting now, so it writes faster there.
+- **Long chats write faster.** With Qwen4 35B (10.00 GB file) one V100 writes about 98 tokens a second in a chat of 155,000 tokens (73 with 6.2), code about 141 (100). One P100 writes about 53 in a chat of 143,500 tokens (44), code about 70 (57); up to about 130,000 tokens it is as fast as before. PXA found all the facts we had hidden in the chats.
+- **The long pause is gone with Qwen4 35B.** When a chat outgrew the card, PXA read the whole chat again. Now the long memory takes the chat over as it stands. In our test on one P100 with 143,500 tokens the longest wait for an answer fell from 220 seconds to 51. On Windows, long memory starts switched off; you can switch it on.
+- PXA Hydra no longer prints a stray [TOOL_CALLS] line when you ask for code and offer no tools: 0 times in 120 questions on one V100, and 0 in 120 on one P100.
+- Stray Chinese words in other languages are rarer: in our test 2 of 64 German texts instead of 8 (10.00 GB file).
+- Right after a chat has gone over into the long memory, Try again, a changed last question and Stop work at once.
+- A model file in the MXFP4 format of other makers, for example Mistral 5 Nano, starts now. The first start takes about 10 minutes, because PXA learns the file once.
+- **Share this result:** after a benchmark the button stays on the page until you have sent it, and it takes every result, a record or not. Nothing is sent until you confirm.
+- When the fast engine for two cards has ended during a pause, Control now shows one clear sentence: the usual engine has taken over, and Restart tries both cards again.
+
 ## New in 6.2
 
-- **PXA Hydra**, a 95B model for agents and code in one file of 25.2 GB. 72 of 72 agent jobs, 166 of 192 hard tasks, 13 of 28 jobs in a terminal.
-- **A model bigger than your card, fast.** PXA Hydra on one 16 GB V100 writes 62 to 65 tokens a second (36 with 6.1) and reads about 2,000 (26 with 6.1); on one 16 GB P100 it writes about 48 and reads about 840. By itself, nothing to switch on.
-- **PXA Hydra on two P100 or two V100:** both cards work on every word together, by itself. It writes about 104 tokens a second on two P100 and about 130 on two V100, instead of about 45. Two P100 read long texts at about 910 instead of about 580.
+- **PXA Hydra**, a 95B model for agents and code in one file of 25.2 GB. 166 of 192 hard tasks, 13 of 28 jobs in a terminal.
+- **A model bigger than your card, fast.** PXA Hydra on one 16 GB V100 wrote 62 to 65 tokens a second with 6.2 (36 with 6.1) and read about 2,000 (26 with 6.1); on one 16 GB P100 it writes about 48 and reads about 840. By itself, nothing to switch on.
+- **PXA Hydra on two P100 or two V100:** both cards work on every word together, by itself. With 6.2 it wrote about 104 tokens a second on two P100 and about 130 on two V100, instead of about 45. Two P100 read long texts at about 910 instead of about 580.
 - **Two long chats at once** with Qwen4 35B both keep drafting: 133 tokens a second together on one V100 (66 before), 115 on one P100 (50 before).
 - **V100, very long chats:** on one V100, very long texts are read up to three times as fast once the chat is longer than the card itself can hold. With Qwen4 35B a text of 160,000 tokens is read at 1,617 tokens a second, 900 with 6.1 (12.95 GB file), and one of 211,000 tokens at 1,556, 492 with 6.1 (10.00 GB file). The V100 now reads exactly, as the usual full precision way does.
 - **Qwen4 35B on two P100 writes code faster:** about 240 tokens a second instead of about 220. Everyday texts: about 200 instead of about 180 (12.95 GB file).
@@ -294,13 +326,13 @@ About half of each Qwen4 download is a word table that stays in PC memory or on 
 
 **Windows:** download `install-pxa.ps1` from the release page and, in the download folder, run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
 
-**Linux x86_64 tarball:** from [Releases](https://github.com/poisonxa16/pxa/releases), pick `pxa-v6.2.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz` (needs glibc 2.35 or newer, Ubuntu 22.04 and newer). Check it against its `.sha256`, unpack (one folder, `pxa-v6.2.0/`), run. See [docs/INSTALL.md](docs/INSTALL.md#linux-by-hand-tarball).
+**Linux x86_64 tarball:** from [Releases](https://github.com/poisonxa16/pxa/releases), pick `pxa-v6.3.0-linux-x86_64-cuda12.8-sm60_61_70_75_80_86_89.tar.gz` (needs glibc 2.35 or newer, Ubuntu 22.04 and newer). Check it against its `.sha256`, unpack (one folder, `pxa-v6.3.0/`), run. See [docs/INSTALL.md](docs/INSTALL.md#linux-by-hand-tarball).
 
 **Docker:** with no model under `/models`, end the start line with the word `gui` (PXA Control only). To start a model with the container, leave `gui` out and add `-e PXA_CONTROL=1`.
 ```
 docker run -d --name pxa-6 --cap-add SYS_NICE --gpus '"device=0"' --shm-size=1g -p 127.0.0.1:7777:7777 -p 8080:8080 \
     -v /path/to/models:/models -v pxa-data:/pxa-data -v pxa-encode:/work/.local/share/pxa \
-    ghcr.io/poisonxa16/pxa:v6.2.0 gui
+    ghcr.io/poisonxa16/pxa:v6.3.0 gui
 ```
 Then open `http://localhost:7777` and set a password within 15 minutes (after that the page asks for the token that `docker logs pxa-6` shows). To open Control from another PC, write `-p 7777:7777` instead and add `-e PXA_CONTROL_PASSWORD=<8 or more characters>`. `-v pxa-data:/pxa-data` keeps your models, settings and chats across image updates. If `--gpus` fails with an `ldcache` error (some hosts, Unraid among them), use `--runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=GPU-<uuid>` instead. Updating a container you already have: first copy your settings over, then pull the new image. See [docs/INSTALL.md](docs/INSTALL.md#docker-linux-nvidia-runtime). Two cards: the container must see both, so write `--gpus '"device=0,1"'` (with Compose `GPUS=0,1` in `.env`).
 
@@ -317,15 +349,15 @@ Releases contain: the Linux tarball, the Docker image reference and digest, the 
 <details>
 <summary><b>Updating, and how to go back</b></summary>
 
-**Updating from 6.0.0, 6.0.1 or 6.1.0**
+**Updating from 6.0.0, 6.0.1, 6.1.0 or 6.2.0**
 - **Linux:** press Update in PXA Control, or run `~/.local/share/pxa/current/bin/pxa-update apply` in a terminal.
 - **Windows:** close PXA Control, download `install-pxa.ps1` from the release page and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1` in the download folder.
-- **Docker:** `docker pull ghcr.io/poisonxa16/pxa:v6.2.0`, then `docker stop pxa-6` and `docker rename pxa-6 pxa-6-old` (use the name of your container). Now start the new one with the start line from this page (`docker run ... --name pxa-6 ...`) and the same `-p` and `-v` lines as before. Your settings and chats are in `pxa-data`. Never run both at the same time. With Compose, set `PXA_VERSION=v6.2.0` in your `.env` and run `docker compose pull && docker compose up -d`.
+- **Docker:** `docker pull ghcr.io/poisonxa16/pxa:v6.3.0`, then `docker stop pxa-6` and `docker rename pxa-6 pxa-6-old` (use the name of your container). Now start the new one with the start line from this page (`docker run ... --name pxa-6 ...`) and the same `-p` and `-v` lines as before. Your settings and chats are in `pxa-data`. Never run both at the same time. With Compose, set `PXA_VERSION=v6.3.0` in your `.env` and run `docker compose pull && docker compose up -d`.
 - **Mem Boost (Linux and Windows):** it has to be linked once after an update. Home shows a line with the **Re-link** button for it. Press it, confirm, and start your model again. Nothing you unlocked is lost. On a Linux PC without a desktop, run this once on the PC with the cards: `sudo ~/.local/share/pxa/current/bin/pxa-memboostd install --uid $(id -u)`
 
-**Updating from 5.1.0 or older.** In Control, click the version text at the bottom of any page, or the Update button on Home, and install 6.2. Or run `~/.local/share/pxa/current/bin/pxa-update apply`. If the update in Control 5.1.0 stops after 40 minutes, use the terminal command; it has no time limit. **Windows:** PXA Control 5.1.0 says "Up to date" even when it is not. Close Control, download `install-pxa.ps1` fresh from the release page and, in the download folder, run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
+**Updating from 5.1.0 or older.** In Control, click the version text at the bottom of any page, or the Update button on Home, and install 6.3.0. Or run `~/.local/share/pxa/current/bin/pxa-update apply`. If the update in Control 5.1.0 stops after 40 minutes, use the terminal command; it has no time limit. **Windows:** PXA Control 5.1.0 says "Up to date" even when it is not. Close Control, download `install-pxa.ps1` fresh from the release page and, in the download folder, run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1`.
 
-**How to go back.** On Linux: in Control, open the Update window and press **Go back to 6.1.0**. Your settings, chats and models stay. `~/.local/share/pxa/current/bin/pxa-update rollback` does the same in a terminal and needs no internet. On Windows, close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.1.0`. In Docker: `docker stop pxa-6`, then `docker start pxa-6-old` (never both at the same time). Compose users: set `PXA_VERSION=v6.1.0` in `.env` and run `docker compose up -d` (the container is named `pxa`, not `pxa-6`). PXA Zoom Mini and PXA Kraken stay on your disk and open in 6.1.0. PXA Hydra stays on your disk too: PXA 6.1.0 opens it, but on a single 16 GB card it is very slow there.
+**How to go back.** On Linux: in Control, open the Update window and press **Go back to 6.2.0**. Your settings, chats and models stay. `~/.local/share/pxa/current/bin/pxa-update rollback` does the same in a terminal and needs no internet. On Windows, close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.2.0`. In Docker: `docker stop pxa-6`, then `docker start pxa-6-old` (never both at the same time). Compose users: set `PXA_VERSION=v6.2.0` in `.env` and run `docker compose up -d` (the container is named `pxa`, not `pxa-6`). All your models stay on your disk and open in 6.2.0.
 
 **Going back to 5.1.0** if you came from it (your settings, chats and models stay). **Linux**, if you updated from 5.1.0: Control, Update, **Go back to 5.1.0**, or `~/.local/share/pxa/current/bin/pxa-update rollback`. **Windows:** close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v5.1.0`. **Docker:** stop the new container and start your old one again.
 
@@ -333,11 +365,11 @@ Releases contain: the Linux tarball, the Docker image reference and digest, the 
 ```
 docker exec -u 0 pxa sh -c 'mkdir -p /pxa-data/config && cp -a /work/.config/pxa/. /pxa-data/config/'
 ```
-Then stop it, but keep it until 6.2 works for you: it is your way back. Start v6.2.0 with the same `-v ...:/pxa-data`, as `pxa-6` as in the start line above (it also has `-v pxa-encode:/work/.local/share/pxa`, which holds the encoder and its jobs). If you already mount `-v pxa-config:/work/.config`, there is nothing to copy: keep that line. Forgot it? The old container still has them: `docker stop pxa-6`, then `docker cp -a pxa:/work/.config/pxa/. - | docker cp -a - pxa-6:/pxa-data/config/`, then `docker start pxa-6`. From 6.0.0 on, your settings stay in `/pxa-data` by themselves. If you update an existing container, keep the `-p` line you have. 
+Then stop it, but keep it until 6.3 works for you: it is your way back. Start v6.3.0 with the same `-v ...:/pxa-data`, as `pxa-6` as in the start line above (it also has `-v pxa-encode:/work/.local/share/pxa`, which holds the encoder and its jobs). If you already mount `-v pxa-config:/work/.config`, there is nothing to copy: keep that line. Forgot it? The old container still has them: `docker stop pxa-6`, then `docker cp -a pxa:/work/.config/pxa/. - | docker cp -a - pxa-6:/pxa-data/config/`, then `docker start pxa-6`. From 6.0.0 on, your settings stay in `/pxa-data` by themselves. If you update an existing container, keep the `-p` line you have. 
 
-**Compose:** look into your `docker-compose.yml` first. Is there a line `pxa-config:/work/.config`? Then your settings and chats are safe in that volume and there is nothing to copy: set `PXA_VERSION=v6.2.0` in your `.env`, then `docker compose pull && docker compose up -d`. No such line? Copy your settings first with the `docker exec` line above, while 5.1.0 still runs, because `up -d` removes the old container. That copy needs the line `pxa-data:/pxa-data` in your file. Neither of the two lines there? Ask us on Discord before you update. To go back, set `PXA_VERSION` back to the version you had before and run the same two commands; if your compose file has `pxa-data:/pxa-data` instead of the `pxa-config` line, two more lines fetch your settings: see [docs/INSTALL.md](docs/INSTALL.md).
+**Compose:** look into your `docker-compose.yml` first. Is there a line `pxa-config:/work/.config`? Then your settings and chats are safe in that volume and there is nothing to copy: set `PXA_VERSION=v6.3.0` in your `.env`, then `docker compose pull && docker compose up -d`. No such line? Copy your settings first with the `docker exec` line above, while 5.1.0 still runs, because `up -d` removes the old container. That copy needs the line `pxa-data:/pxa-data` in your file. Neither of the two lines there? Ask us on Discord before you update. To go back, set `PXA_VERSION` back to the version you had before and run the same two commands; if your compose file has `pxa-data:/pxa-data` instead of the `pxa-config` line, two more lines fetch your settings: see [docs/INSTALL.md](docs/INSTALL.md).
 
-**Joined an earlier beta with coins?** 6.2 is for everybody and needs no coins. Choose the public channel once in the Update window.
+**Joined an earlier beta with coins?** 6.3 is for everybody and needs no coins. Choose the public channel once in the Update window.
 
 </details>
 
@@ -387,15 +419,17 @@ These cards run PXA and Control. On GeForce cards a level the card already has k
 </details>
 
 <details>
-<summary><b>Good to know in 6.2</b></summary>
+<summary><b>Good to know in 6.3</b></summary>
 
 - Long chats that go on in Horizon keep drafting. The same holds when you switch the long memory on yourself, as long as one chat writes at a time. On one GTX 1080 Ti drafting still rests while a chat goes on in long memory, so writing is slower there.
-- PXA Hydra on two Tesla P100 or two Tesla V100 is for one chat at a time, up to 65,536 tokens, on Linux or Docker, with both cards free and able to read each other's memory, in a PC with 32 GB of memory or more. It does not draft there yet. Two chats at once (`--np 2`), or `PXA_SW_PAIR_ENGINE=0` in front of the start command, run the usual way: slower writing, a window of 131,072 tokens. The Windows package always takes the usual way.
+- Qwen4 35B on two Tesla P100: Both cards work together with the 12.95 GB file called `16GB-card-best-quality-needs-6.0` (the fastest), with the 18.59 GB file for two cards, and now also with the one-card files that have `needs-6.0.1` in the name. In PXA 6.2 those still start the usual, slower way.
+- PXA Hydra on two Tesla P100 or two Tesla V100 is for one chat at a time, up to 65,536 tokens, on Linux or Docker, with both cards free and able to read each other's memory, in a PC with 32 GB of memory or more. On two P100 it drafts from the text of the chat. A chat that outgrows that window goes on by itself with 262,144 tokens, on one of the two cards. That change is one wait of about two and a half minutes and needs about 24 GB of free PC memory. Behind it PXA Hydra keeps drafting, but writes slower than on both cards: about 75 tokens a second, with P100 and with V100 cards. Two chats at once (`--np 2`), or `PXA_SW_PAIR_ENGINE=0` in front of the start command, run the usual way: slower writing, a window of 131,072 tokens. The Windows package always takes the usual way.
+- PXA Hydra on one Tesla P100: the fast way is for Linux and Docker, for one answer at a time, with about 24 GB of free PC memory and a processor with AVX2. It reads a new long text at about 841 tokens a second, as in 6.2.
 - PXA Hydra on one 32 GB V100 drafts from the text itself, so it writes faster where text repeats, for example when it changes a file.
 - The RTX engine and network drives (Windows): a model that comes in several files and lies on a network drive runs on the usual engine. Put it on a drive inside your PC to use the RTX engine.
 - Windows: Save States and Long memory start switched off. The fast engine for two cards is for Linux and Docker. Windows was tried on Windows 11. The RTX engine measurement on one RTX 3080 Ti is in [docs/RTX.md](docs/RTX.md).
 - Anibal in the Store for Linux, Docker and Windows, PXA Hive Lite for Linux and Windows.
-- If something is worse than in 6.1.0, go back. Linux: Control, Update, **Go back to 6.1.0**. Windows: close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.1.0`. Docker: `docker stop pxa-6`, then `docker start pxa-6-old`. Compose users: set `PXA_VERSION=v6.1.0` in `.env` and run `docker compose up -d`.
+- If something is worse than in 6.2.0, go back. Linux: Control, Update, **Go back to 6.2.0**. Windows: close Control and run `powershell -ExecutionPolicy Bypass -File install-pxa.ps1 -Version v6.2.0`. Docker: `docker stop pxa-6`, then `docker start pxa-6-old`. Compose users: set `PXA_VERSION=v6.2.0` in `.env` and run `docker compose up -d`.
 - Pictures and very long chats: with the picture part loaded, a chat with Qwen4 35B holds up to 65,536 tokens on a 16 GB card. For longer chats start without the picture part.
 - More: [docs/FEATURES.md](docs/FEATURES.md). Known issues are listed in `docs/KNOWN-ISSUES.md` in the package and on the support desk.
 
